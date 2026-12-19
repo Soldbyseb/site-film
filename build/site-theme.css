@@ -12,6 +12,9 @@ body[id$=-bodycontent]:not(#home-bodycontent) #header a,body[id$=-bodycontent]:n
 body[id$=-bodycontent]:not(#home-bodycontent) #header a:hover,body[id$=-bodycontent]:not(#home-bodycontent) #header a:hover :is(span,i){color:#e3bf7b!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #header :is(.sub-menu,.dropdown-menu,.sub-menu li){background:#202c3f!important;border-color:#4d596c!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #header .social i{border-color:#8791a3!important;background:none!important}
+body[id$=-bodycontent]:not(#home-bodycontent) #header .navbar-toggler{filter:invert(1) brightness(1.6);opacity:1!important}
+body[id$=-bodycontent]:not(#home-bodycontent) #header :is(.nav-primary-wrapper,.nav-primary,.navbar-toggleable-md,.navbar-collapse,.collapse,.collapsing) :is(ul,li,a,.nav-item){background-color:transparent!important}
+@media(max-width:991px){body[id$=-bodycontent]:not(#home-bodycontent) #header :is(.nav-primary-wrapper,.nav-primary,.navbar-toggleable-md,.navbar-collapse,.collapse,.collapsing):not(.hidden-md-down){background:#202c3f!important;border-color:#4d596c!important}}
 body[id$=-bodycontent]:not(#home-bodycontent) .content-title{background:#0b1018!important;border-bottom:1px solid #3d4757!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .content-title .content-title-inner{background:none!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .content-title :is(h1,h2){font:400 clamp(32px,3.4vw,52px)/1.12 Marcellus,Georgia,serif!important;color:#f4efe6!important}
@@ -79,7 +82,7 @@ body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .login-option span{b
 body[id$=-bodycontent]:not(#home-bodycontent) .listing-box{height:auto!important;min-height:0!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper blockquote{background:#202c3f!important;border-color:#c9a25a!important;border-radius:0!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper :is(.media-card,.box-small,.listing-user,.listing-user-image){background:#202c3f!important;border-color:#3d4a60!important;border-radius:0!important}
-body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper ul.social li a,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .listing-user~ul li a,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper ul.list-inline li a:has(>.fa){background:#2b3950!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .listing-user-social li a,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .listing-user~ul li a,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper ul.list-inline li a:has(>.fa){background:#2b3950!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #footer,body[id$=-bodycontent]:not(#home-bodycontent) #footer .footer-wrapper,body[id$=-bodycontent]:not(#home-bodycontent) #footer :is(.footer-inner,.footer-top,.footer-bottom){background:#070809!important;border-color:#23262b!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #footer,body[id$=-bodycontent]:not(#home-bodycontent) #footer :is(p,address,small,h2,a,div,li,strong,span):not(:where([class*=goog],[class*=goog] *)){font-family:Figtree,system-ui,sans-serif!important;color:#ddd7cb!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #footer :is(h2,strong a){color:#f4efe6!important}
