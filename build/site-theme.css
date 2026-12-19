@@ -42,7 +42,7 @@ body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .pagination-containe
 body[id$=-bodycontent]:not(#home-bodycontent) #listings-map #map .leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) saturate(.4) brightness(1.05)}
 body[id$=-bodycontent]:not(#home-bodycontent) #listings-map #map path.leaflet-interactive{stroke:#c9a25a!important;fill:#c9a25a!important;fill-opacity:.12!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #map .leaflet-control-zoom a{background:#202c3f!important;color:#fff!important;border-color:#4d596c!important}
-body[id$=-bodycontent]:not(#home-bodycontent) #map-listings-container .card .card-title .card-price,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .card .card-title .card-price{font:600 24px/1.3 Figtree,sans-serif!important;color:#fff!important}
+body[id$=-bodycontent]:not(#home-bodycontent) #map-listings-container .card .card-title .card-price,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .card .card-title .card-price{-webkit-text-fill-color:#fff!important;font:600 24px/1.3 Figtree,sans-serif!important;color:#fff!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .card .card-actions{background:none!important;top:108px!important;height:52px!important;display:flex!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .card .card-actions a{flex:1 1 auto!important;width:auto!important;height:52px!important;padding:0 8px!important;background:#0b1018!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center;gap:6px}
 body[id$=-bodycontent]:not(#home-bodycontent) .card .card-actions a :is(i,span){width:auto!important;margin:0!important;color:inherit!important;font-size:13px!important;white-space:nowrap}
@@ -52,6 +52,11 @@ body[id$=-bodycontent]:not(#home-bodycontent) #map .marker-cluster{background:rg
 body[id$=-bodycontent]:not(#home-bodycontent) #map .marker-cluster div{background:#c9a25a!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #map .marker-cluster span{color:#14100a!important;font:700 13px Figtree,sans-serif!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #map .kv-map-marker{background:#0b1018!important;font-family:Figtree,sans-serif!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper :is(.container-modal-content,.filter,.filter-gray,.container-modal){background:#131b28!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .bottom-row{background:#0b1018!important;border-top:1px solid #3d4757!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .imagecheck-group{background:#202c3f!important;border-color:#8791a3!important;border-radius:0!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .imagecheck-group.checked{background:#c9a25a!important;border-color:#c9a25a!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .imagecheck-group.checked :is(span,i,label){color:#14100a!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .main .widget-nav{background:#202c3f!important;background-image:none!important;border:0!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .main .widget-nav .nav-item,body[id$=-bodycontent]:not(#home-bodycontent) .main .nav-item.widget-nav,body[id$=-bodycontent]:not(#home-bodycontent) .main .widget-nav .nav-link,body[id$=-bodycontent]:not(#home-bodycontent) .main .nav .nav-item{background:#202c3f!important;background-image:none!important;border-color:#3d4a60!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .main .nav .nav-item{border-bottom:1px solid #3d4a60!important}
