@@ -115,3 +115,30 @@
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@keyframes srfUp{from{transform:translateY(36px)}to{transform:none}}@ .kv-featured-area,@ .kv-featured-areas-widget header,@ .listings .page-header,@ .srb-newsletter .wrap,@ #latest-blogs .post{animation:srfUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
 /* pointer: cream dart, turns gold over anything clickable */
 @media(hover:hover) and (pointer:fine){@,@ *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3L11.2 26.5L15.2 15.2L26.5 11.2Z' fill='%23f4efe6' stroke='%230b1018' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,auto!important}@ :is(a,button,select,summary,label,[role=button],[onclick]),@ :is(a,button,select,summary,label,[role=button],[onclick]) *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3L11.2 26.5L15.2 15.2L26.5 11.2Z' fill='%23dcae5a' stroke='%230b1018' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,pointer!important}@ :is(input:not([type=submit],[type=button],[type=checkbox],[type=radio]),textarea){cursor:text!important}}
+/* buy and sell */
+@ #srb-start{padding:30px var(--m) 130px;font-family:Figtree,system-ui,sans-serif;background:#0b1018}
+@ #srb-start h2{font:400 clamp(36px,4.4vw,64px)/1.08 Marcellus,Georgia,serif!important;color:#f4efe6!important;letter-spacing:-.01em;text-transform:none!important;margin:0 0 36px!important;padding:0!important;text-align:left!important}
+@ .srb-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@ .srb-two article{background:#202c3f;display:flex;flex-direction:column}
+@ .srb-two img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+@ .srb-two article>div{padding:32px 32px 36px}
+@ .srb-two h3{font:400 clamp(28px,2.6vw,40px)/1.1 Marcellus,Georgia,serif!important;color:#fff!important;text-transform:none!important;margin:0 0 12px!important;padding:0!important}
+@ .srb-two p{font:400 18px/1.6 Figtree,sans-serif!important;color:#f4efe6!important;margin:0 0 24px!important;max-width:48ch}
+@ .srf-btn{display:inline-block;background:#c9a25a!important;color:#14100a!important;font:600 17px Figtree,sans-serif!important;padding:16px 28px;text-decoration:none!important;margin-right:26px}
+@ .srf-btn:hover{background:#dcb976!important}
+@ .srf-txt{display:inline-block;color:#f4efe6!important;font:500 17px Figtree,sans-serif!important;padding:14px 0;text-decoration:underline!important;text-decoration-color:#c9a25a!important;text-underline-offset:6px}
+@ .srb-note{font:400 14px Figtree,sans-serif!important;color:#ddd7cb!important;margin:16px 0 0!important}
+/* portrait */
+@ #about h1::after{content:"";display:block;width:min(100%,460px);aspect-ratio:1;margin-top:36px;background:#202c3f url(https://dtzulyujzhqiu.cloudfront.net/jennifercoacoarealtygroup12628/profiles/1787764469.png) 50% 20%/cover}
+@ #about h1{max-width:none!important}
+/* bar that arrives once the film is done */
+@ #srb-bar{display:none}
+@supports(timeline-scope:--srf){@{timeline-scope:--srf}@ #srf-note{view-timeline:--srf block}@keyframes srbIn{from{transform:translateY(-110%);visibility:hidden}to{transform:none;visibility:visible}}
+@ #srb-bar{display:flex;align-items:center;gap:30px;position:fixed;z-index:999;top:0;left:0;right:0;height:68px;padding:0 var(--m);background:#0b1018;border-bottom:1px solid #3d4757;animation:srbIn linear both;animation-timeline:--srf;animation-range:exit 0% exit 100%}}
+@ #srb-bar a{font:500 16px Figtree,sans-serif!important;color:#f4efe6!important;text-decoration:none!important;white-space:nowrap}
+@ #srb-bar a.srb-l:hover{color:#e3bf7b!important}
+@ #srb-bar a.srb-me{font:400 21px/1.15 Marcellus,Georgia,serif!important;margin-right:auto}
+@ #srb-bar small{display:block;font:400 13px Figtree,sans-serif;color:#ddd7cb}
+@ #srb-bar a.srb-call{background:#c9a25a;color:#14100a!important;font-weight:600!important;padding:12px 20px}
+@ #about,@ #srb-start{scroll-margin-top:60px}
+@media(max-width:991px){@ #srb-start{padding-bottom:80px}@ .srb-two{grid-template-columns:1fr}@ .srb-two article>div{padding:24px 20px 28px}@ #srb-bar .srb-l,@ #srb-bar .srb-call span{display:none}@ #srb-bar a.srb-call{padding:12px 24px}@ #about h1::after{width:100%;margin-top:24px}}
