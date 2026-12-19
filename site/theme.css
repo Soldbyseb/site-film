@@ -72,6 +72,14 @@ body[id$=-bodycontent]:not(#home-bodycontent) .listing-box .listing-box-image-li
 body[id$=-bodycontent]:not(#home-bodycontent) .listing-box .listing-box-image-links a :is(i,span){color:inherit!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper :is(.owl-prev,.owl-next){background:#2b3950!important;border:1px solid #8791a3!important;color:#fff!important;border-radius:0!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper :is(.owl-prev,.owl-next) i{color:#fff!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .call-to-action-small-buttons{background:transparent!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .avg-bargraph-inset,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .avg-bargraph-inset span{color:#14100a!important;font-weight:600!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .sidebar-search,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .widget.widget-background-primary{background:#202c3f!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .login-option span{background:#202c3f!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .listing-box{height:auto!important;min-height:0!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper blockquote{background:#202c3f!important;border-color:#c9a25a!important;border-radius:0!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper :is(.media-card,.box-small,.listing-user,.listing-user-image){background:#202c3f!important;border-color:#3d4a60!important;border-radius:0!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper ul.social li a,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .listing-user~ul li a,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper ul.list-inline li a:has(>.fa){background:#2b3950!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #footer,body[id$=-bodycontent]:not(#home-bodycontent) #footer .footer-wrapper,body[id$=-bodycontent]:not(#home-bodycontent) #footer :is(.footer-inner,.footer-top,.footer-bottom){background:#070809!important;border-color:#23262b!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #footer,body[id$=-bodycontent]:not(#home-bodycontent) #footer :is(p,address,small,h2,a,div,li,strong,span):not(:where([class*=goog],[class*=goog] *)){font-family:Figtree,system-ui,sans-serif!important;color:#ddd7cb!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #footer :is(h2,strong a){color:#f4efe6!important}
@@ -86,12 +94,13 @@ body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper :is(a,button,input,s
 body:has(>#__nuxt .container.bg-white){background:#0b1018!important;color:#ece7dd!important;font-family:Figtree,system-ui,sans-serif!important}
 body:has(>#__nuxt .container.bg-white) #__layout :is(.bg-white,.card,.card-body,.card-footer,.modal-content,.modal-header,.modal-body,.modal-footer,.bg-light),body:has(>#__nuxt .container.bg-white) .modal :is(.modal-content,.modal-body,.modal-header,.modal-footer,.bg-light,.bg-white){background:#202c3f!important;border-color:#3d4a60!important;color:#ece7dd!important;border-radius:0!important}
 body:has(>#__nuxt .container.bg-white) #__layout .container.bg-white{background:#0b1018!important}
-body:has(>#__nuxt .container.bg-white) :is(#__layout,.modal) :is(p,div,span,li,label,small,strong,b,td,th,h1,h2,h3,h4,h5,h6):not(:where(.btn,.btn *,[class*=goog] *)){color:#ece7dd!important;font-family:Figtree,system-ui,sans-serif!important}
+body:has(>#__nuxt .container.bg-white) :is(#__layout,.modal) :is(p,div,span,li,label,small,strong,b,td,th,h1,h2,h3,h4,h5,h6):not(:where(.btn,.btn *,[class*=goog] *,.vue-map *,[class*=gm-] *,[class*=gm-],.gm-style *)){color:#ece7dd!important;font-family:Figtree,system-ui,sans-serif!important}
 body:has(>#__nuxt .container.bg-white) :is(#__layout,.modal) :is(h1,h2){font-family:Marcellus,Georgia,serif!important;font-weight:400!important;color:#f4efe6!important}
 body:has(>#__nuxt .container.bg-white) :is(#__layout,.modal) .border{border-color:#3d4a60!important}
 body:has(>#__nuxt .container.bg-white) #__layout .bg-primary{background:#2b3950!important}
 body:has(>#__nuxt .container.bg-white) :is(#__layout,.modal) :is(input:not([type=checkbox],[type=radio]),select,textarea){background:#2b3950!important;border:1px solid #8791a3!important;border-radius:0!important;color:#fff!important}
 body:has(>#__nuxt .container.bg-white) ::placeholder{color:#e9e4da!important;opacity:1}
-body:has(>#__nuxt .container.bg-white) :is(#__layout,.modal) :is(.btn-primary,.btn-dark,.btn-secondary,button[type=submit]){background:#c9a25a!important;border:0!important;border-radius:0!important;color:#14100a!important;font:600 16px Figtree,sans-serif!important}
+body:has(>#__nuxt .container.bg-white) :is(#__layout,.modal) :is(.btn-primary,.btn-dark,.btn-secondary,button[type=submit]):not(:where(.vue-map *)){background:#c9a25a!important;border:0!important;border-radius:0!important;color:#14100a!important;font:600 16px Figtree,sans-serif!important}
 body:has(>#__nuxt .container.bg-white) .footer{background:#070809!important}
-body:has(>#__nuxt .container.bg-white) a:not(.btn){color:#e3bf7b!important}
+body:has(>#__nuxt .container.bg-white) #__layout .legend{background:#202c3f!important}
+body:has(>#__nuxt .container.bg-white) a:not(.btn):not(:where(.vue-map *,.gm-style *)){color:#e3bf7b!important}
