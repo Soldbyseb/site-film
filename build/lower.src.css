@@ -191,3 +191,6 @@
 @ .srb-q :is(blockquote,figure)::before,@ .srb-q :is(blockquote,figure)::after{content:none!important}
 @ .srb-q figcaption{font:600 16px/1.4 Figtree,sans-serif!important;color:#e3bf7b!important;margin:22px 0 0!important}
 @media(max-width:991px){@ #srb-rev{padding-bottom:80px}@ .srb-q{grid-template-columns:1fr;gap:48px;padding-top:32px}@ .srb-q blockquote{font-size:18px!important}}
+@ #srb-rev h3{font:400 clamp(26px,2.4vw,36px)/1.15 Marcellus,Georgia,serif!important;color:#f4efe6!important;text-transform:none!important;text-align:left!important;margin:88px 0 24px!important;padding:0!important}
+@ .srb-q.srb-q2 figure blockquote{font:400 19px/1.65 Figtree,sans-serif!important}
+@media(max-width:991px){@ #srb-rev h3{margin-top:64px!important}@ .srb-q.srb-q2 figure blockquote{font-size:18px!important}}
