@@ -158,3 +158,5 @@
 #home-bodycontent.srf-on .listings .listing-box-image .listing-box-image-links a:is(:hover,:focus-visible){background:#c9a25a!important;color:#14100a!important}
 @media(max-width:991px){#home-bodycontent.srf-on #header :is(.nav-primary-wrapper,.navbar-toggleable-md.collapse,.navbar-toggleable-md.collapsing){background:#202c3f!important;border-color:#4d596c!important}#home-bodycontent.srf-on #header .nav-primary-wrapper :is(ul,li,a){background-color:transparent!important;color:#f4efe6!important;font-family:Figtree,sans-serif!important}}
 #chat-bubble{display:none!important}
+#home-bodycontent.srf-on #about p{font-size:20px!important}
+#home-bodycontent.srf-on #about p+p{margin-top:22px!important}

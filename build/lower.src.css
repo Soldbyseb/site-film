@@ -177,3 +177,5 @@
 @media(max-width:991px){@ #header :is(.nav-primary-wrapper,.navbar-toggleable-md.collapse,.navbar-toggleable-md.collapsing){background:#202c3f!important;border-color:#4d596c!important}@ #header .nav-primary-wrapper :is(ul,li,a){background-color:transparent!important;color:#f4efe6!important;font-family:Figtree,sans-serif!important}}
 /* chat sticker off, chat button stays */
 #chat-bubble{display:none!important}
+@ #about p{font-size:20px!important}
+@ #about p+p{margin-top:22px!important}
