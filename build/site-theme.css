@@ -39,10 +39,10 @@ body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .pagination-containe
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .pagination-container :is(.active,.current,[aria-current]) :is(a,span),body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .pagination-container a:is(.active,.current){background:#c9a25a!important;color:#14100a!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .pagination-container :is(li,span,a,button,div):not(.active,.current,.active *,.current *){background:none!important;box-shadow:none!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .pagination-container :is(i,svg){color:#f4efe6!important;fill:#f4efe6!important}
-body[id$=-bodycontent]:not(#home-bodycontent) #listings-map #map .leaflet-google-mutant{filter:invert(.92) hue-rotate(180deg) saturate(.4) brightness(1.05)}
+body[id$=-bodycontent]:not(#home-bodycontent) #listings-map #map .leaflet-tile-pane{filter:invert(.92) hue-rotate(180deg) saturate(.4) brightness(1.05)}
 body[id$=-bodycontent]:not(#home-bodycontent) #listings-map #map path.leaflet-interactive{stroke:#c9a25a!important;fill:#c9a25a!important;fill-opacity:.12!important}
-body[id$=-bodycontent]:not(#home-bodycontent) #map :is(.leaflet-control,.leaflet-bar) a{background:#202c3f!important;color:#fff!important;border-color:#4d596c!important}
-body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .card .card-title .card-price,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .card span.card-price.card-price{font:600 24px/1.3 Figtree,sans-serif!important;color:#fff!important}
+body[id$=-bodycontent]:not(#home-bodycontent) #map .leaflet-control-zoom a{background:#202c3f!important;color:#fff!important;border-color:#4d596c!important}
+body[id$=-bodycontent]:not(#home-bodycontent) #map-listings-container .card .card-title .card-price,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .card .card-title .card-price{font:600 24px/1.3 Figtree,sans-serif!important;color:#fff!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .card .card-actions{background:none!important;top:108px!important;height:52px!important;display:flex!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .card .card-actions a{flex:1 1 auto!important;width:auto!important;height:52px!important;padding:0 8px!important;background:#0b1018!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center;gap:6px}
 body[id$=-bodycontent]:not(#home-bodycontent) .card .card-actions a :is(i,span){width:auto!important;margin:0!important;color:inherit!important;font-size:13px!important;white-space:nowrap}
