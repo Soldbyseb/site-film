@@ -12,7 +12,7 @@ body[id$=-bodycontent]:not(#home-bodycontent) #header a,body[id$=-bodycontent]:n
 body[id$=-bodycontent]:not(#home-bodycontent) #header a:hover,body[id$=-bodycontent]:not(#home-bodycontent) #header a:hover :is(span,i){color:#e3bf7b!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #header :is(.sub-menu,.dropdown-menu,.sub-menu li){background:#202c3f!important;border-color:#4d596c!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #header .social i{border-color:#8791a3!important;background:none!important}
-body[id$=-bodycontent]:not(#home-bodycontent) #header .navbar-toggler{filter:invert(1) brightness(1.6);opacity:1!important}
+body[id$=-bodycontent]:not(#home-bodycontent) #header .navbar-toggler{filter:invert(1) brightness(4);opacity:1!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #header :is(.nav-primary-wrapper,.nav-primary,.navbar-toggleable-md,.navbar-collapse,.collapse,.collapsing) :is(ul,li,a,.nav-item){background-color:transparent!important}
 @media(max-width:991px){body[id$=-bodycontent]:not(#home-bodycontent) #header :is(.nav-primary-wrapper,.nav-primary,.navbar-toggleable-md,.navbar-collapse,.collapse,.collapsing):not(.hidden-md-down){background:#202c3f!important;border-color:#4d596c!important}}
 body[id$=-bodycontent]:not(#home-bodycontent) .content-title{background:#0b1018!important;border-bottom:1px solid #3d4757!important}
@@ -79,6 +79,8 @@ body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper :is(.owl-prev,.owl-n
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .call-to-action-small-buttons{background:transparent!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .avg-bargraph-inset,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .avg-bargraph-inset span{color:#14100a!important;font-weight:600!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .sidebar-search,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .widget.widget-background-primary{background:#202c3f!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .column-form-inner{background:#202c3f!important;border-color:#3d4a60!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper #login-submit,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .btn.btn-goo{background:#c9a25a!important;color:#14100a!important;border:0!important;border-radius:0!important;font-weight:600!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .login-option span{background:#202c3f!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .listing-box{height:auto!important;min-height:0!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper blockquote{background:#202c3f!important;border-color:#c9a25a!important;border-radius:0!important}

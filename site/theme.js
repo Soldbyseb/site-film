@@ -1,7 +1,7 @@
 /* Loads the dark theme on every page of Sebastian's BoldTrail site except the homepage.
    LIVE=false: only a browser that opened a page ending in #look sees it. LIVE=true: everyone. */
 (function(){
-  var LIVE=false,d=document,on=LIVE;
+  var LIVE=true,d=document,on=LIVE;
   try{if(location.hash==='#look')sessionStorage.setItem('look','1');if(location.hash==='#nolook')sessionStorage.removeItem('look');on=on||sessionStorage.getItem('look')==='1'}catch(e){on=on||location.hash==='#look'}
   if(!on)return;
   var h=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'theme.css');
