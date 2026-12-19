@@ -112,3 +112,4 @@ body:has(>#__nuxt .container.bg-white) :is(#__layout,.modal) :is(.btn-primary,.b
 body:has(>#__nuxt .container.bg-white) .footer{background:#070809!important}
 body:has(>#__nuxt .container.bg-white) #__layout .legend{background:#202c3f!important}
 body:has(>#__nuxt .container.bg-white) a:not(.btn):not(:where(.vue-map *,.gm-style *)){color:#e3bf7b!important}
+#chat-bubble{display:none!important}
