@@ -156,3 +156,4 @@
 #home-bodycontent.srf-on .listings .listing-box-image .listing-box-image-links a :is(i,span){width:auto!important;margin:0!important;padding:0!important;color:inherit!important;background:none!important;font-size:14px!important}
 #home-bodycontent.srf-on .listings .listing-box-image .listing-box-image-links a span{font-family:Figtree,sans-serif!important}
 #home-bodycontent.srf-on .listings .listing-box-image .listing-box-image-links a:is(:hover,:focus-visible){background:#c9a25a!important;color:#14100a!important}
+@media(max-width:991px){#home-bodycontent.srf-on #header :is(.nav-primary-wrapper,.navbar-toggleable-md.collapse,.navbar-toggleable-md.collapsing){background:#202c3f!important;border-color:#4d596c!important}#home-bodycontent.srf-on #header .nav-primary-wrapper :is(ul,li,a){background-color:transparent!important;color:#f4efe6!important;font-family:Figtree,sans-serif!important}}
