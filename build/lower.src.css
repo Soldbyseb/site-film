@@ -168,3 +168,9 @@
 @ .listings .listing-box:hover{scale:1.03;box-shadow:0 14px 30px rgba(0,0,0,.6)!important;position:relative;z-index:3}
 @ .listings .owl-stage-outer{padding:14px;margin:-14px}
 }
+/* listing hover: slim strip instead of a panel over the photo */
+@ .listings .listing-box-image .listing-box-image-links{top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:50px!important;display:flex!important;background:none!important}
+@ .listings .listing-box-image .listing-box-image-links a{flex:1 1 auto!important;width:auto!important;height:50px!important;padding:0 10px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px;background:#0b1018!important;color:#fff!important;font:500 14px Figtree,sans-serif!important;white-space:nowrap}
+@ .listings .listing-box-image .listing-box-image-links a :is(i,span){width:auto!important;margin:0!important;padding:0!important;color:inherit!important;background:none!important;font-size:14px!important}
+@ .listings .listing-box-image .listing-box-image-links a span{font-family:Figtree,sans-serif!important}
+@ .listings .listing-box-image .listing-box-image-links a:is(:hover,:focus-visible){background:#c9a25a!important;color:#14100a!important}
