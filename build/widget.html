@@ -1,0 +1,55 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap');
+#srf{--gold:#c9a25a;background:#070809;color:#f4efe6;font:17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;position:relative;z-index:2}
+#srf *{box-sizing:border-box}
+#srf-stage{position:relative;min-height:100vh;overflow:hidden;background:#070809;padding:140px 0 60px}
+#srf-poster,#srf-film,#srf-reel{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;border:0}
+#srf-film,#srf-reel{opacity:0;transition:opacity .4s}
+#srf-film.on,#srf-reel.on{opacity:1}
+#srf-load{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform-origin:0 0;transform:scaleX(0);transition:opacity .6s}
+#srf-shade,#srf-top{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(0deg,rgba(5,6,7,.8) 0,rgba(5,6,7,.44) 26%,rgba(5,6,7,0) 54%),linear-gradient(90deg,rgba(5,6,7,.4),rgba(5,6,7,0) 52%),linear-gradient(180deg,rgba(5,6,7,.55) 0,rgba(5,6,7,0) 20%)}
+#srf-top{background:linear-gradient(180deg,rgba(5,6,7,.6) 0,rgba(5,6,7,.33) 34%,rgba(5,6,7,0) 60%);opacity:0}
+#srf .srf-say{position:relative;width:min(560px,calc(100% - 40px));margin:0 0 56px clamp(20px,4vw,56px);padding:0}
+#srf h1,#srf h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;color:#f4efe6;text-transform:none;text-shadow:none;margin:0;padding:0;text-wrap:balance}
+#srf h1{font-size:clamp(46px,6.2vw,92px)}
+#srf h2{font-size:clamp(36px,4.4vw,64px)}
+#srf .srf-say p{margin:18px 0 0;max-width:44ch;color:#e6dfd3;font-size:18px;line-height:1.6;font-family:inherit}
+#srf a.srf-go{display:inline-block;margin-top:28px;padding:12px 28px;min-height:50px;background:var(--gold);color:#14100a;font-weight:600;font-size:17px;text-decoration:none;text-transform:none;border:0;border-radius:0}
+#srf a.srf-go:hover{background:#dcb976;color:#14100a}
+#srf a.srf-alt{display:inline-block;margin:28px 0 0 26px;padding:12px 0;font-weight:500;font-size:17px;color:#f4efe6;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+#srf a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+#srf-note{margin:0;padding:14px 20px;text-align:center;font-size:14px;color:#b9b1a3;background:#070809}
+/* with the motion code running */
+#srf.live #srf-track{height:920vh;position:relative}
+#srf.live #srf-stage{position:sticky;top:0;height:100vh;height:100lvh;min-height:0;padding:0}
+#srf.live .srf-say{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(44px,9vh,96px);margin:0;opacity:0;visibility:hidden}
+#srf.live #srf-say4{top:clamp(112px,15vh,160px);right:0;bottom:clamp(40px,8vh,84px);left:0;width:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
+#srf.live #srf-say4 h2{font-size:clamp(40px,5.4vw,84px)}
+#srf.live #srf-say4 .srf-low{margin-top:auto}
+#srf.live #srf-say4 p{margin:0 auto;max-width:58ch}
+#srf.live #srf-say4 .srf-go{margin-top:20px}
+#srf.live #srf-say4 .srf-alt{margin:20px 0 0 26px}
+@media(max-width:720px){
+#srf.live #srf-track{height:780vh}
+#srf.live .srf-say{bottom:84px}
+#srf a.srf-alt{margin-left:20px}
+#srf.live #srf-say4 .srf-alt{display:block;margin:10px 0 0}
+}
+body.front .information-bar{display:none}
+body.srf-on .cover{height:auto;min-height:0;background:#070809}
+body.srf-on .cover .cover-image,body.srf-on .cover .cover-title-inner{display:none}
+body.srf-on .cover .cover-title{position:static;transform:none;padding:44px 0 56px}
+
+</style>
+<div id="srf" data-film="https://raw.githubusercontent.com/Soldbyseb/site-film/29a2a39aaf42446faeeb2cd39e6b88e0488a1d91/v1/">
+<div id="srf-track"><div id="srf-stage">
+<img id="srf-poster" src="https://raw.githubusercontent.com/Soldbyseb/site-film/29a2a39aaf42446faeeb2cd39e6b88e0488a1d91/v1/poster.jpg" alt="Digital rendering of a modern home lit up at dusk above a village, seen from the air">
+<video id="srf-film" muted playsinline preload="none" aria-hidden="true"></video><canvas id="srf-reel" aria-hidden="true"></canvas>
+<div id="srf-shade"></div><div id="srf-top"></div><div id="srf-load"></div>
+<section class="srf-say" id="srf-say1"><h1>Sebastian Rivera</h1><p>Real estate in Massachusetts and southern New Hampshire, with The COA Group at eXp Realty.</p><a class="srf-go" href="/index.php?advanced=1&amp;types%5B0%5D=1&amp;types%5B1%5D=2&amp;types%5B2%5D=3&amp;types%5B3%5D=4&amp;types%5B4%5D=5&amp;types%5B5%5D=6&amp;types%5B6%5D=8&amp;types%5B7%5D=9&amp;types%5B8%5D=17&amp;types%5B9%5D=33&amp;types%5B10%5D=55&amp;types%5B11%5D=56&amp;beds=0&amp;baths=0&amp;min=0&amp;max=100000000&amp;rtype=map">Search homes</a></section>
+<section class="srf-say" id="srf-say2"><h2>Thinking about your first home?</h2><p>We start with your budget, your timing and an honest answer about what's possible right now.</p><a class="srf-go" href="mailto:Srivera@coarealtygroup.com?subject=Buying%20my%20first%20home">Ask me about buying</a></section>
+<section class="srf-say" id="srf-say3"><h2>Selling? Start with the number.</h2><p>See an estimate of what your home is worth, then we'll compare it with recent sales nearby.</p><a class="srf-go" href="/seller/valuation/">Get my home value</a></section>
+<section class="srf-say" id="srf-say4"><h2>Somewhere down there is home.</h2><div class="srf-low"><p>Manchester, Salem, Londonderry, Haverhill, Methuen, Lawrence, Lowell and the towns around them.</p><a class="srf-go" href="/index.php?advanced=1&amp;types%5B0%5D=1&amp;types%5B1%5D=2&amp;types%5B2%5D=3&amp;types%5B3%5D=4&amp;types%5B4%5D=5&amp;types%5B5%5D=6&amp;types%5B6%5D=8&amp;types%5B7%5D=9&amp;types%5B8%5D=17&amp;types%5B9%5D=33&amp;types%5B10%5D=55&amp;types%5B11%5D=56&amp;beds=0&amp;baths=0&amp;min=0&amp;max=100000000&amp;rtype=map">Search homes</a><a class="srf-alt" href="tel:+19789948669">Call (978) 994-8669</a></div></section>
+</div></div>
+<p id="srf-note">The home shown is a digital rendering, not a listing.</p>
+</div>
