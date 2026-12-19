@@ -75,6 +75,8 @@ body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper :is(.owl-prev,.owl-n
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .call-to-action-small-buttons{background:transparent!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .avg-bargraph-inset,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .avg-bargraph-inset span{color:#14100a!important;font-weight:600!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .sidebar-search,body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .widget.widget-background-primary{background:#202c3f!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper .login-option span{background:#202c3f!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .listing-box{height:auto!important;min-height:0!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #footer,body[id$=-bodycontent]:not(#home-bodycontent) #footer .footer-wrapper,body[id$=-bodycontent]:not(#home-bodycontent) #footer :is(.footer-inner,.footer-top,.footer-bottom){background:#070809!important;border-color:#23262b!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #footer,body[id$=-bodycontent]:not(#home-bodycontent) #footer :is(p,address,small,h2,a,div,li,strong,span):not(:where([class*=goog],[class*=goog] *)){font-family:Figtree,system-ui,sans-serif!important;color:#ddd7cb!important}
 body[id$=-bodycontent]:not(#home-bodycontent) #footer :is(h2,strong a){color:#f4efe6!important}
