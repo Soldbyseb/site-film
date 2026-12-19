@@ -1,4 +1,4 @@
-#srb-bar{display:none}#srb-start{padding:40px 20px}#srb-start img{max-width:100%;height:auto}
+#srb-rev{padding:40px 20px}#srb-bar{display:none}#srb-start{padding:40px 20px}#srb-start img{max-width:100%;height:auto}
 #home-bodycontent.srf-on{--g:#c9a25a;--c:#f4efe6;--t:#ece7dd;--l:#2a303a;--m:clamp(20px,4vw,56px)}
 #home-bodycontent.srf-on .main-wrapper,#home-bodycontent.srf-on .page-wrapper>.listings{background:#0b1018!important}
 #home-bodycontent.srf-on #srf #srf-note{background:linear-gradient(#0c2035,#0b1a2b)!important;color:#ece7dd}
@@ -160,3 +160,13 @@
 #chat-bubble{display:none!important}
 #home-bodycontent.srf-on #about p{font-size:20px!important}
 #home-bodycontent.srf-on #about p+p{margin-top:22px!important}
+#home-bodycontent.srf-on #srb-rev{padding:0 var(--m) 130px;background:#0b1018;font-family:Figtree,system-ui,sans-serif}
+#home-bodycontent.srf-on #srb-rev h2{font:400 clamp(36px,4.4vw,64px)/1.08 Marcellus,Georgia,serif!important;color:#f4efe6!important;letter-spacing:-.01em;text-transform:none!important;margin:0 0 36px!important;padding:0!important;text-align:left!important}
+#home-bodycontent.srf-on .srb-q{display:grid;grid-template-columns:1fr 1fr;gap:64px;border-top:1px solid #4d596c;padding-top:40px}
+#home-bodycontent.srf-on .srb-q figure{margin:0!important;padding:0!important}
+#home-bodycontent.srf-on .srb-q .srb-st{font:400 22px/1 system-ui,sans-serif!important;letter-spacing:4px;color:#e3bf7b!important;margin:0 0 20px!important}
+#home-bodycontent.srf-on .srb-q blockquote{border:0!important;background:none!important;margin:0!important;padding:0!important;text-align:left!important;font:400 19px/1.65 Figtree,sans-serif!important;color:#f4efe6!important;quotes:none}
+#home-bodycontent.srf-on .srb-q figure:first-child blockquote{font:400 clamp(25px,2.2vw,34px)/1.32 Marcellus,Georgia,serif!important}
+#home-bodycontent.srf-on .srb-q :is(blockquote,figure)::before,#home-bodycontent.srf-on .srb-q :is(blockquote,figure)::after{content:none!important}
+#home-bodycontent.srf-on .srb-q figcaption{font:600 16px/1.4 Figtree,sans-serif!important;color:#e3bf7b!important;margin:22px 0 0!important}
+@media(max-width:991px){#home-bodycontent.srf-on #srb-rev{padding-bottom:80px}#home-bodycontent.srf-on .srb-q{grid-template-columns:1fr;gap:48px;padding-top:32px}#home-bodycontent.srf-on .srb-q blockquote{font-size:18px!important}}
