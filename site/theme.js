@@ -14,3 +14,24 @@ addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','Pag
   if(d.readyState==='loading'&&d.currentScript)d.write('<link rel="stylesheet" href="'+h+'">');
   else{var k=d.createElement('link');k.rel='stylesheet';k.href=h;(d.head||d.documentElement).appendChild(k)}
 })();
+/* Dec 20 2026 homepage polish (unslop pass): loads site/home.css and cleans up template text on the homepage only. Delete this block to undo. */
+(function(){var d=document;if(!/^\/(index\.php)?$/.test(location.pathname))return;
+  var h=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'home.css');
+  var k=d.createElement('link');k.rel='stylesheet';k.href=h;(d.head||d.documentElement).appendChild(k);
+  function txt(sel,from,to){[].forEach.call(d.querySelectorAll(sel),function(e){if(e.textContent.replace(/\s+/g,' ').trim()===from)e.textContent=to})}
+  function fix(){
+    txt('#classicBtn .ai-toggle-text','CLASSIC','Classic');
+    txt('#aiBtn .ai-toggle-text','SEARCH WITH AI','Search with AI');
+    txt('#latest-blogs h1','Latest Blog Posts','Latest blog posts');
+    [].forEach.call(d.querySelectorAll('#latest-blogs .post-read-more a'),function(a){var n=a.firstChild;if(n&&n.nodeType===3&&/Read More/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace('Read More','Read more')});
+    [].forEach.call(d.querySelectorAll('#latest-blogs .post-content'),function(p){var w=d.createTreeWalker(p,4),n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/gu,'').replace(/([a-z0-9%][.!?:])([A-Z])/g,'$1 $2').replace(/([a-z])([A-Z][a-z]+ )/g,'$1. $2')});
+    txt('.page-wrapper h1','Areas We Cover','Areas we cover');
+    txt('.listings .page-header h2','Just Reduced','Just reduced');
+    txt('.listings .page-header h2','Open Houses','Open houses');
+    txt('.kv-featured-areas-widget h2','Featured Areas','Featured areas');
+    txt('#footer h2','THE COA GROUP','The Coa Group');
+    txt('a','Show More...','Show more');
+    var p=d.querySelector('.srb-newsletter p');if(p&&/delivered right to your inbox/.test(p.textContent))p.textContent='Market updates and new listings for Massachusetts and southern New Hampshire, by email.';
+  }
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',fix);else fix();
+})();

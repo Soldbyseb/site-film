@@ -1,0 +1,39 @@
+/* Homepage polish layer (unslop pass, Dec 20 2026). Loaded by theme.js on the homepage only.
+   Leaves the film and hero alone. Delete this file's <link> in theme.js to undo. */
+html body#home-bodycontent{--h-gap:96px}
+
+/* Top header: sentence case instead of all caps */
+html body#home-bodycontent #header .nav-primary .nav-link{text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-family:Figtree,system-ui,sans-serif!important;font-size:16px!important}
+
+/* Search tabs: quiet labels, no sparkle, no badge (text is set in theme.js) */
+html body#home-bodycontent .ai-toggle-btn .ai-toggle-text{text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
+html body#home-bodycontent .ai-toggle-btn :is(.ai-toggle-badge,.ai-stars-svg){display:none!important}
+
+/* Even section rhythm below the film */
+html body#home-bodycontent .page-wrapper > .listings.container{padding-top:var(--h-gap)!important;padding-bottom:0!important}
+html body#home-bodycontent #latest-blogs,html body#home-bodycontent .page-wrapper > .p-t-3.p-b-3.background-white{padding-top:var(--h-gap)!important;padding-bottom:var(--h-gap)!important}
+html body#home-bodycontent section#latest-blogs .container > .row > h1.center{padding:0 0 32px!important;text-align:left}
+html body#home-bodycontent #latest-blogs{padding-bottom:0!important}
+
+/* Blog: two even columns, no hole under the first post */
+html body#home-bodycontent #latest-blogs .container > .row:has(> .col-lg-6){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:0;align-items:start;margin:0!important}
+html body#home-bodycontent #latest-blogs .container > .row > .col-lg-6{width:auto!important;max-width:none!important;float:none!important;padding:0!important}
+html body#home-bodycontent #latest-blogs .container > .row > h1{grid-column:1/-1}
+@media(max-width:991px){html body#home-bodycontent #latest-blogs .container > .row:has(> .col-lg-6){grid-template-columns:1fr}}
+html body#home-bodycontent #latest-blogs .post{padding:24px 0 32px!important;margin:0!important}
+html body#home-bodycontent #latest-blogs .post-read-more a{text-transform:none!important}
+
+/* Areas list: calm, even spacing */
+html body#home-bodycontent .service-area-link{display:inline-block;padding:4px 8px}
+
+/* Footer: brand name in normal case, matching everywhere else */
+html body#home-bodycontent #footer h2{text-transform:none!important;letter-spacing:0!important}
+
+/* Hover: keep the small pop, make it subtler and consistent */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+html body#home-bodycontent.srf-on :is(.srf-go,.srf-btn,.srb-call,#qs-submit,#mc-embedded-subscribe,.owl-nav button):is(:hover,:focus-visible){scale:1.03}
+html body#home-bodycontent.srf-on :is(.srf-alt,.srf-txt,.srb-l,.srb-me,.ai-toggle-btn,#more-options,.post-read-more a,.service-area-link,#about a,#footer a,#header a):is(:hover,:focus-visible){scale:1}
+html body#home-bodycontent.srf-on .kv-featured-areas-widget .kv-featured-area:is(:hover,:focus-visible){scale:1.02}
+html body#home-bodycontent.srf-on .listings .listing-box:hover{scale:1.02}
+html body#home-bodycontent.srf-on :is(.post-read-more a,.service-area-link,#footer a,#header .nav-link):is(:hover,:focus-visible){color:#e3bf7b!important}
+}
