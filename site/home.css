@@ -37,3 +37,6 @@ html body#home-bodycontent.srf-on .kv-featured-areas-widget .kv-featured-area:is
 html body#home-bodycontent.srf-on .listings .listing-box:hover{scale:1.02}
 html body#home-bodycontent.srf-on :is(.post-read-more a,.service-area-link,#footer a,#header .nav-link):is(:hover,:focus-visible){color:#e3bf7b!important}
 }
+
+/* Newsletter section: past Coa Group listing photo instead of the rendering */
+.srb-newsletter{background-image:linear-gradient(rgb(11,16,24) 0,rgba(11,16,24,0) 26%),linear-gradient(0deg,rgb(11,16,24) 0,rgba(11,16,24,.8) 26%,rgba(11,16,24,0) 48%),linear-gradient(90deg,rgba(11,16,24,.85) 0,rgba(11,16,24,.25) 55%),linear-gradient(rgba(11,16,24,.35),rgba(11,16,24,.35)),url("https://site-film.pages.dev/v2/newsletter.jpg")!important;background-size:auto,auto,auto,auto,cover!important;background-position:0 0,0 0,0 0,0 0,50% 40%!important}
