@@ -20,6 +20,13 @@
     var cover = d.querySelector('.content > .cover');
     if (cover && root.nextElementSibling !== cover) cover.parentNode.insertBefore(root, cover);
     d.body.classList.add('srf-on');
+    /* slide up under the see-through header so the film starts at the very top */
+    function pull() {
+      root.style.setProperty('margin-top', '0px', 'important');
+      var y = Math.round(root.getBoundingClientRect().top + window.scrollY);
+      if (y > 0 && y < 400) root.style.setProperty('margin-top', -y + 'px', 'important');
+    }
+    pull(); addEventListener('load', pull); addEventListener('resize', pull);
     function $(id) { return d.getElementById(id); }
     var BASE = window.SRF_BASE || 'https://site-film.pages.dev/v5/';
     var track = $('srf-track'), stage = $('srf-stage'), poster = $('srf-poster'), video = $('srf-film'),
