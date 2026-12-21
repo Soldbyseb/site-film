@@ -32,7 +32,7 @@ addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','Pag
     txt('#footer h2','THE COA GROUP','The Coa Group');
     txt('a','Show More...','Show more');
     var nt=d.querySelector('.srb-note');if(nt&&/House pictured is a digital rendering/.test(nt.textContent))nt.textContent=nt.textContent.replace('House pictured is a digital rendering.','The house in the opening film is a digital rendering. The buy and sell photos are past listings of The Coa Group.');
-    [].forEach.call(d.querySelectorAll('img[src*="v2/buy.jpg"],img[src*="v2/sell.jpg"]'),function(i){i.alt=/buy/.test(i.src)?'Cape-style home, a past Coa Group listing':'Two-family home, a past Coa Group listing'});
+    [].forEach.call(d.querySelectorAll('img[src*="v2/buy.jpg"],img[src*="v2/sell.jpg"]'),function(i){i.alt=/buy/.test(i.src)?'Dining room in a past Coa Group listing':'Two-family home, a past Coa Group listing'});
     var p=d.querySelector('.srb-newsletter p');if(p&&/delivered right to your inbox/.test(p.textContent))p.textContent='Market updates and new listings for Massachusetts and southern New Hampshire, by email.';
   }
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',fix);else fix();
