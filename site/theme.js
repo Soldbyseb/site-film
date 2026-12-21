@@ -1,3 +1,9 @@
+/* Dec 20 2026: one-swipe-per-section turned OFF (Sebastian asked to go back to the old site). Blocks those scroll handlers on the homepage so it scrolls like before. Delete this block to undo. */
+(function(){var hp=/^\/(index\.php)?$/.test(location.pathname);if(!hp)return;
+var stop=function(e){e.stopImmediatePropagation()};
+['wheel','touchmove','touchend'].forEach(function(t){addEventListener(t,stop,{passive:true})});
+addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','PageUp',' '].indexOf(e.key)>-1)e.stopImmediatePropagation()});
+})();
 /* Loads the dark theme on every page of Sebastian's BoldTrail site except the homepage.
    LIVE=false: only a browser that opened a page ending in #look sees it. LIVE=true: everyone. */
 (function(){
