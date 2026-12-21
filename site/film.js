@@ -8,8 +8,14 @@
   else init();
 
   function init() {
-    var d = document, root = d.getElementById('srf');
+    var d = document, root = d.querySelector('#srf');
     if (!root) return;
+    /* fresh copy of the hero, so older code still holding the original elements can't touch this one */
+    var copy = root.cloneNode(true);
+    copy.querySelectorAll('.srf-say').forEach(function (s) { s.removeAttribute('style'); });
+    copy.querySelectorAll('video').forEach(function (v) { v.removeAttribute('src'); v.innerHTML = ''; });
+    root.querySelectorAll('video').forEach(function (v) { v.pause(); });
+    root.parentNode.replaceChild(copy, root); root = copy;
     function $(id) { return d.getElementById(id); }
     var BASE = window.SRF_BASE || 'https://site-film.pages.dev/v5/';
     var track = $('srf-track'), stage = $('srf-stage'), poster = $('srf-poster'), video = $('srf-film'),
