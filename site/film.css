@@ -101,3 +101,6 @@ html #home-bodycontent.srf-on #srf #srf-note{left:20px;right:92px;bottom:18px;te
 html #home-bodycontent.srf-on #listing_search_form .form-group{padding:0 4px!important}
 }
 @media(prefers-reduced-motion:reduce){#srf.live .srf-say.on :is(h1,h2,p,a){animation:none}}
+@media(min-width:992px){html #home-bodycontent.srf-on #header #primary-logo{margin-left:-15px!important}}
+html #home-bodycontent.srf-on #categories .kv-featured-areas-widget a.kv-featured-area{border-radius:14px!important;overflow:hidden!important}
+html #home-bodycontent.srf-on #srb-rev .srb-q figure blockquote{font:400 18px/30px Figtree,system-ui,sans-serif!important;color:#e6dfd3!important}
