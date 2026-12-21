@@ -9,8 +9,10 @@ var SRF_FILM5=(function(){
   /* retire the old footer script for good: whenever it runs, it finds no #srf (film.js uses querySelector) */
   var real=d.getElementById;
   d.getElementById=function(id){return id==='srf'?null:real.apply(d,arguments)};
+  var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'');
+  var c=d.createElement('link');c.rel='stylesheet';c.setAttribute('data-film','');c.href=base+'film.css';(d.head||d.documentElement).appendChild(c);
   var k=d.createElement('script');k.async=false;
-  k.src=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'film.js');
+  k.src=base+'film.js';
   (d.head||d.documentElement).appendChild(k);
   return true;
 })();
