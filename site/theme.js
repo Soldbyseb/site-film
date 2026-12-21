@@ -1,5 +1,24 @@
+/* FILM5: scroll-stepped video hero (site/film.js), homepage only. false = today's behaviour; preview with #film5, undo with #nofilm5. */
+var FILM5=false;
+var SRF_FILM5=(function(){
+  var d=document;if(!/^\/(index\.php)?$/.test(location.pathname))return false;
+  var on=FILM5;
+  try{if(location.hash==='#film5')sessionStorage.setItem('film5','1');if(location.hash==='#nofilm5')sessionStorage.removeItem('film5');on=on||sessionStorage.getItem('film5')==='1'}catch(e){on=on||location.hash==='#film5'}
+  if(location.hash==='#nofilm5')on=FILM5;
+  if(!on)return false;
+  /* retire the old footer script: it finds no #srf while the page is still parsing */
+  if(d.readyState==='loading'){
+    var real=d.getElementById,own=Object.prototype.hasOwnProperty.call(d,'getElementById');
+    d.getElementById=function(id){return id==='srf'?null:real.apply(d,arguments)};
+    d.addEventListener('DOMContentLoaded',function(){if(own)d.getElementById=real;else delete d.getElementById},true);
+  }
+  var k=d.createElement('script');k.async=false;
+  k.src=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'film.js');
+  (d.head||d.documentElement).appendChild(k);
+  return true;
+})();
 /* Dec 20 2026: one-swipe-per-section turned OFF (Sebastian asked to go back to the old site). Blocks those scroll handlers on the homepage so it scrolls like before. Delete this block to undo. */
-(function(){var hp=/^\/(index\.php)?$/.test(location.pathname);if(!hp)return;
+(function(){var hp=/^\/(index\.php)?$/.test(location.pathname);if(!hp||SRF_FILM5)return;
 var stop=function(e){e.stopImmediatePropagation()};
 ['wheel','touchmove','touchend'].forEach(function(t){addEventListener(t,stop,{passive:true})});
 addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','PageUp',' '].indexOf(e.key)>-1)e.stopImmediatePropagation()});
