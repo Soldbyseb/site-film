@@ -16,6 +16,10 @@
     copy.querySelectorAll('video').forEach(function (v) { v.removeAttribute('src'); v.innerHTML = ''; });
     root.querySelectorAll('video').forEach(function (v) { v.pause(); });
     root.parentNode.replaceChild(copy, root); root = copy;
+    /* BoldTrail page setup: film first, its own banner (search bar) restyled below it by the widget's body.srf-on rules */
+    var cover = d.querySelector('.content > .cover');
+    if (cover && root.nextElementSibling !== cover) cover.parentNode.insertBefore(root, cover);
+    d.body.classList.add('srf-on');
     function $(id) { return d.getElementById(id); }
     var BASE = window.SRF_BASE || 'https://site-film.pages.dev/v5/';
     var track = $('srf-track'), stage = $('srf-stage'), poster = $('srf-poster'), video = $('srf-film'),
