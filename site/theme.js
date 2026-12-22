@@ -64,6 +64,6 @@ addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','Pag
   try{if(location.hash==='#lower')sessionStorage.setItem('lower','1');if(location.hash==='#nolower')sessionStorage.removeItem('lower');on=on||sessionStorage.getItem('lower')==='1'}catch(e){on=on||location.hash==='#lower'}
   if(!on)return;
   var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'');
-  var c=d.createElement('link');c.rel='stylesheet';c.href=base+'lower.css?v=10';(d.head||d.documentElement).appendChild(c);
-  var k=d.createElement('script');k.async=false;k.src=base+'lower.js?v=7';(d.head||d.documentElement).appendChild(k);
+  var c=d.createElement('link');c.rel='stylesheet';c.href=base+'lower.css?v=11';(d.head||d.documentElement).appendChild(c);
+  var k=d.createElement('script');k.async=false;k.src=base+'lower.js?v=8';(d.head||d.documentElement).appendChild(k);
 })();
