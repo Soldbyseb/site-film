@@ -63,7 +63,12 @@ canvas{opacity:0}canvas.on{opacity:1}
 #ways p{margin-top:16px;max-width:44ch;color:var(--soft)}
 #num{display:grid;grid-template-columns:auto 1fr;gap:24px clamp(32px,6vw,96px);align-items:end}
 #num b{font:400 clamp(72px,11vw,184px)/.86 Caslon,serif;letter-spacing:-.035em;font-variant-numeric:lining-nums}
-#num p{max-width:30ch;font-size:19px}
+#num p{max-width:36ch;font-size:19px;text-wrap:balance}
+#num b{display:flex;line-height:1;white-space:nowrap}
+#num .w{position:relative;display:block;height:1em;clip-path:inset(0 -.12em);-webkit-mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent);mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent);-webkit-mask-clip:no-clip;mask-clip:no-clip}
+#num .w>span{visibility:hidden}
+#num .w>div{position:absolute;inset:0 -.2em auto;text-align:center;will-change:transform}
+#num .w>div>span{display:block;height:1em;letter-spacing:0}
 blockquote{font:italic 400 clamp(44px,7.4vw,124px)/1.02 Caslon,serif;letter-spacing:-.015em;text-wrap:balance;max-width:14em}
 blockquote i{color:var(--gold)}blockquote i:last-child{margin-left:-.16em}
 .who{margin-top:24px;color:var(--soft)}
@@ -136,7 +141,7 @@ const HTML=()=>`<header id="top"><a class="me" href="#top">Sebastian Rivera<smal
  <article><div class="pic"><img src="${A}sell.jpg" alt="White two-family home with a columned front porch" loading="lazy"></div><small>Past Coa Group listing</small><h2>Sell without guessing</h2><p>Listing expired, or didn’t sell on your own? We’ll look at price, photos and marketing, then decide what to change.</p><div class="acts"><a class="btn" data-l="contact">Ask why it didn’t sell</a><a class="alt" data-l="value">Get my estimate</a></div><span class="src">Online estimate, not an appraisal</span></article>
 </section>
 
-<section class="band" id="num"><b>$487,450</b><p>The median price of a single-family home sold in Manchester, NH in November 2026. <a data-l="post">Read what it means</a>, or <a data-l="contact">ask me about your town</a></p></section>
+<section class="band" id="num"><b role="img" aria-label="$487,450">$487,450</b><p>The median price of a single-family home sold in Manchester, NH in November 2026. <a data-l="post">Read what it means</a>, or <a data-l="contact">ask me about your town</a></p></section>
 
 <section class="band" id="towns"><h2>Where are you looking?</h2><div class="two"><div><h3>Massachusetts</h3><ul id="ma"></ul></div><div><h3>New Hampshire</h3><ul id="nh"></ul></div></div><div class="acts"><a class="btn" data-l="search">Search every town</a></div></section>
 
@@ -218,6 +223,12 @@ if(!calm)(async()=>{try{
  bar.style.opacity=0}catch(e){bar.style.opacity=0}})();
 pos=goal();requestAnimationFrame(frame);
 
+// the price rolls like the wheels of a combination lock, each time it scrolls into view
+{const b=$('#num b'),txt=b.textContent;
+ if(!calm&&b.animate&&window.IntersectionObserver){b.textContent='';const wheels=[];
+  [...txt].forEach(c=>{const s=document.createElement('span');if(/\d/.test(c)){s.className='w';const hold=document.createElement('span');hold.textContent=c;const strip=document.createElement('div'),turns=1+Math.floor(wheels.length/2),end=turns*10+ +c;for(let i=0;i<=end;i++){const d=document.createElement('span');d.textContent=i%10;strip.append(d)}strip.style.transform='translateY(-'+end+'em)';s.append(hold,strip);wheels.push([strip,end])}else s.textContent=c;b.append(s)});
+  let inView=false;new IntersectionObserver(es=>{const e=es[es.length-1];if(e.intersectionRatio>=.6&&!inView){inView=true;wheels.forEach(([el,end],i)=>el.animate([{transform:'translateY(0)',easing:'cubic-bezier(.16,.84,.3,1)'},{transform:'translateY(-'+(end+.09)+'em)',offset:.9,easing:'ease-out'},{transform:'translateY(-'+end+'em)'}],{duration:1300+i*260,fill:'backwards'}))}else if(!e.isIntersecting)inView=false},{threshold:[0,.6]}).observe(b)}
+}
 // in-page links
 root.addEventListener('click',e=>{const a=e.target.closest('a');const d=$('nav details');if(d.open&&!e.target.closest('details'))d.open=false;if(!a)return;const h=a.getAttribute('href')||'';if(h[0]==='#'){e.preventDefault();d.open=false;const t=$(h);if(h==='#top')scrollTo({top:0,behavior:calm?'auto':'smooth'});else if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-(h==='#towns'||h==='#about'||h==='#ways'?-40:0),behavior:'auto'})}});
 
