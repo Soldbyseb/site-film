@@ -19,7 +19,7 @@ html body#home-bodycontent.lw #srb-start article>div{min-width:440px}
 
 /* reviews */
 html body#home-bodycontent.lw #srb-rev .lw-quote figure{border:0!important;padding:0!important;margin:0!important;max-width:1180px}
-html body#home-bodycontent.lw #srb-rev .lw-quote figure blockquote{font:400 clamp(28px,4.1vw,60px)/1.16 Marcellus,Georgia,serif!important;letter-spacing:-.01em;color:#f4efe6!important;margin:20px 0 28px!important;text-wrap:pretty}
+html body#home-bodycontent.lw #srb-rev .lw-quote figure blockquote{font:400 clamp(28px,4.1vw,60px)/1.16 Marcellus,Georgia,serif!important;letter-spacing:-.01em;color:#f4efe6!important;background:none!important;border:0!important;padding:0!important;margin:20px 0 28px!important;text-wrap:pretty}
 html body#home-bodycontent.lw-wide #srb-rev .lw-quote{height:210vh}
 html body#home-bodycontent.lw-wide #srb-rev .lw-hold{position:sticky;top:0;height:100vh;display:flex;align-items:center}
 html body#home-bodycontent.lw-wide .lw-w{opacity:.2;transition:opacity .3s linear}
@@ -49,9 +49,9 @@ html body#home-bodycontent.lw .lw-frame>img{position:absolute;inset:0;width:100%
 html body#home-bodycontent.lw .lw-lamp{opacity:0}
 html body#home-bodycontent.lw .lw-scrim{position:absolute;inset:0;background:linear-gradient(180deg,#0b1018 0,rgba(11,16,24,0) 16%),radial-gradient(80% 85% at 0 100%,rgba(5,8,13,.9) 0,rgba(5,8,13,.62) 42%,rgba(5,8,13,0) 74%),linear-gradient(0deg,rgba(5,8,13,.8) 0,rgba(5,8,13,0) 18%)}
 html body#home-bodycontent.lw .lw-say{position:absolute;left:var(--mm);bottom:clamp(84px,12vh,120px);max-width:min(620px,calc(100vw - 2*var(--mm)))}
-html body#home-bodycontent.lw .lw-say h2{font:400 clamp(40px,5vw,76px)/1.03 Marcellus,Georgia,serif;letter-spacing:-.01em;color:#f4efe6;margin:0;text-transform:none;text-wrap:balance}
-html body#home-bodycontent.lw .lw-say p{font:400 18px/28px Figtree,system-ui,sans-serif;color:#e6dfd3;margin:16px 0 24px;max-width:44ch}
-html body#home-bodycontent.lw .lw-say .srf-btn{display:inline-block;background:#c9a25a;color:#14100a;border-radius:10px;padding:0 24px;min-height:52px;font:600 17px/52px Figtree,system-ui,sans-serif;text-decoration:none}
+html body#home-bodycontent.lw .lw-say h2{font:400 clamp(40px,5vw,76px)/1.03 Marcellus,Georgia,serif!important;letter-spacing:-.01em!important;color:#f4efe6!important;margin:0!important;text-transform:none!important;text-wrap:balance!important}
+html body#home-bodycontent.lw .lw-say p{font:400 18px/28px Figtree,system-ui,sans-serif!important;color:#e6dfd3!important;margin:16px 0 24px!important;max-width:44ch!important}
+html body#home-bodycontent.lw .lw-close .lw-say a.srf-btn{box-sizing:border-box!important;height:52px!important;display:inline-block!important;background:#c9a25a!important;color:#14100a!important;border-radius:10px!important;padding:0 24px!important;min-height:52px!important;font:600 17px/52px Figtree,system-ui,sans-serif!important;text-decoration:none!important}
 html body#home-bodycontent.lw .lw-fine{position:absolute;left:var(--mm);right:96px;bottom:28px;margin:0;font:400 13px/20px Figtree,system-ui,sans-serif;color:#c9c5bc}
 html body#home-bodycontent.lw-wide .lw-say>*{opacity:0;translate:0 16px;transition:opacity .5s linear,translate .8s var(--e)}
 html body#home-bodycontent.lw-wide .lw-say.on>*{opacity:1;translate:0 0}
