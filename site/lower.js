@@ -66,6 +66,12 @@
     /* 2. towns travel sideways */
     var towns = $('.kv-featured-areas-widget'), lane = towns && towns.querySelector('.kv-featured-areas-widget-inner'), pin, travel = 0;
     if (lane) {
+      /* last tile: any other town, opens the search page */
+      var go = $('#srb-start article a[href*="index.php"]') || $('#srb-start article a[href^="http"]') || $('#srb-start article a.srf-txt');
+      if (go && !lane.querySelector('.lw-else')) {
+        var more = d.createElement('a'); more.className = 'kv-featured-area lw-else'; more.href = go.href;
+        more.innerHTML = '<span class="lw-else-t">Looking somewhere else?</span><span class="lw-else-s">Search all towns</span>'; lane.appendChild(more);
+      }
       towns.classList.add('lw-towns'); pin = el('lw-pin');
       while (towns.firstChild) pin.appendChild(towns.firstChild); towns.appendChild(pin);
       if (wide) lane.addEventListener('focusin', function (e) {

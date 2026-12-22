@@ -65,6 +65,12 @@ html body#home-bodycontent.lw #about .lw-bio h1::after{display:none!important;co
 html body#home-bodycontent.lw #about .lw-bio p{max-width:60ch}
 @media(max-width:767px){html body#home-bodycontent.lw #about .lw-about{grid-template-columns:minmax(0,1fr)!important;gap:32px!important}html body#home-bodycontent.lw #about .lw-about>.lw-bio{grid-area:2/1/3/2!important}html body#home-bodycontent.lw #about .lw-face{height:auto;aspect-ratio:1/1.08}html body#home-bodycontent.lw #about>.background-white{padding:72px 0 56px!important}}
 
+html body#home-bodycontent.lw .lw-towns a.lw-else{order:99!important;display:flex!important;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px;padding:28px!important;background:#131a26!important;border:1px solid rgba(244,239,230,.16)!important;text-decoration:none!important;transition:background-color .2s linear,border-color .2s linear}
+html body#home-bodycontent.lw .lw-towns a.lw-else::before,html body#home-bodycontent.lw .lw-towns a.lw-else::after{display:none!important}
+html body#home-bodycontent.lw .lw-towns a.lw-else:is(:hover,:focus-visible){background:#192233!important;border-color:#c9a25a!important}
+html body#home-bodycontent.lw .lw-else-t{font:400 clamp(30px,2.8vw,46px)/1.12 Marcellus,Georgia,serif;color:#f4efe6;text-wrap:balance}
+html body#home-bodycontent.lw .lw-else-s{background:#c9a25a;color:#14100a;border-radius:10px;padding:0 22px;font:600 16px/48px Figtree,system-ui,sans-serif}
+
 /* the close */
 html body#home-bodycontent.lw .lw-close{position:relative;background:#070a10;color:#f4efe6}
 html body#home-bodycontent.lw-wide .lw-close{height:270vh}
