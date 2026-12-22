@@ -41,7 +41,7 @@ html body#home-bodycontent.lw #srb-rev{padding-bottom:0!important}
 html body#home-bodycontent.lw #latest-blogs{padding:40px 0 0!important}
 html body#home-bodycontent.lw .srb-newsletter{margin-top:72px!important;min-height:min(620px,72vh)!important}
 html body#home-bodycontent.lw .page-wrapper>.listings,html body#home-bodycontent.lw .page-wrapper>.p-t-3.p-b-3.background-white{display:none!important}
-html body#home-bodycontent.lw.lw-nochat .widget-visible{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html body#home-bodycontent.lw.lw-nochat div:has(>iframe[title="Chat widget"]){opacity:0!important;pointer-events:none!important}
 
 /* about */
 html body#home-bodycontent.lw #about>.background-white{padding:104px 0 72px!important}
