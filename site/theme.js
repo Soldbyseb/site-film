@@ -5,7 +5,7 @@ var SR_BRIGHT=(function(){
   var d=document,on=BRIGHT;
   try{if(location.hash==='#bright')sessionStorage.setItem('bright','1');if(location.hash==='#nobright')sessionStorage.removeItem('bright');on=on||sessionStorage.getItem('bright')==='1'}catch(e){on=on||location.hash==='#bright'}
   if(!on)return false;
-  var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/site\/theme\.js.*$/,'')+'bright/',home=!!d.body&&d.body.id==='home-bodycontent';
+  var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/site\/theme\.js.*$/,'')+'bright/',home=/^\/(index\.php)?$/.test(location.pathname)&&location.search.length<2;
   /* Links from Facebook, texts and ads carry a tracking tag (?fbclid=...), and BoldTrail answers those with its search page.
      If a tag is all there is, send the visitor to the real homepage. */
   if(!home&&/^\/(index\.php)?$/.test(location.pathname)&&location.search){
