@@ -36,7 +36,7 @@ canvas{opacity:0}canvas.on{opacity:1}
 .say>*{transform:translateY(22px);transition:transform .9s var(--e)}
 .say.on>*{transform:none}
 .say.on p{transition-delay:.06s}.say.on .acts{transition-delay:.12s}
-.say h1{font-size:clamp(68px,10vw,168px);line-height:.92}
+.say h1{font-size:clamp(68px,10vw,168px);line-height:.92;white-space:nowrap}
 .say h2{font-size:clamp(46px,6vw,96px)}
 .say p{margin-top:20px;max-width:42ch;font-size:19px;line-height:1.5}
 #s4{color:var(--ink);bottom:auto;top:50%;translate:0 -50%;width:36vw}
@@ -148,7 +148,7 @@ const HTML=()=>`<header id="top"><a class="me" href="#top">Sebastian Rivera<smal
 function start(){
 const d=document;if(d.getElementById('sr-home'))return;
 // what BoldTrail put on the page that we still need
-const posts=[...d.querySelectorAll('#latest-blogs .post')].slice(0,2).map(p=>{const a=p.querySelector('.post-title a'),m=/([A-Z][a-z]+ \d{1,2},? \d{4})/.exec((p.querySelector('.post-meta')||p).textContent),c=p.querySelector('.post-content');return{t:a?a.textContent.trim():'',u:a?a.href:'',d:m?m[1]:'',x:c?c.textContent.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?/gu,'').replace(/\s+/g,' ').replace(/([a-z0-9%][.!?:])([A-Z])/g,'$1 $2').trim():''}}).filter(p=>p.t);
+const posts=[...d.querySelectorAll('#latest-blogs .post')].slice(0,2).map(p=>{const a=p.querySelector('.post-title a'),m=/([A-Z][a-z]+ \d{1,2},? \d{4})/.exec((p.querySelector('.post-meta')||p).textContent),c=p.querySelector('.post-content');return{t:a?a.textContent.trim():'',u:a?a.href:'',d:m?m[1]:'',x:c?c.textContent.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?/gu,'').replace(/\s+/g,' ').replace(/([a-z0-9%][.!?:])([A-Z])/g,'$1 $2').replace(/([a-z])([A-Z][a-z]+ )/g,'$1. $2').trim():''}}).filter(p=>p.t);
 const form=d.querySelector('.srb-newsletter form'),old=d.getElementById('srf-old');
 d.querySelectorAll('style').forEach(s=>{if(/#srf\b/.test(s.textContent)&&s.textContent.length>5000)s.remove()});
 d.querySelectorAll('#srf').length&&d.querySelectorAll('#srf').forEach(e=>{e.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src')});e.remove()});
@@ -218,6 +218,7 @@ pos=goal();requestAnimationFrame(frame);
 // in-page links
 root.addEventListener('click',e=>{const a=e.target.closest('a');const d=$('nav details');if(d.open&&!e.target.closest('details'))d.open=false;if(!a)return;const h=a.getAttribute('href')||'';if(h[0]==='#'){e.preventDefault();d.open=false;const t=$(h);if(h==='#top')scrollTo({top:0,behavior:calm?'auto':'smooth'});else if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-(h==='#towns'||h==='#about'||h==='#ways'?-40:0),behavior:'auto'})}});
 
+d.querySelectorAll('#footer h2').forEach(h=>{if(h.textContent.trim()==='THE COA GROUP')h.textContent='The Coa Group'});
 d.documentElement.classList.add('sr-ready');
 }
 const go=()=>{try{start()}catch(e){console.error('bright home',e);document.documentElement.classList.remove('sr-bright-home')}};

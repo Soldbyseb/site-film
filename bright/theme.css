@@ -120,3 +120,7 @@ body[id$=-bodycontent]:not(#home-bodycontent) #footer{border-top:1px solid #c2a0
 body[id$=-bodycontent]:not(#home-bodycontent) #header .nav-primary .nav-link{text-transform:none!important;letter-spacing:0!important;font:500 16px Sans,sans-serif!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .content-title :is(h1,h2){letter-spacing:-.015em!important}
 body[id$=-bodycontent]:not(#home-bodycontent) .page-wrapper :is(.btn-primary,input[type=submit]){color:#14100a!important}
+body[id$=-bodycontent]:not(#home-bodycontent) #map .kv-map-marker{background:#14232b!important;color:#fff!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .main .nav-item .nav-link,body[id$=-bodycontent]:not(#home-bodycontent) .main .nav-item>a{background:#fff!important}
+body[id$=-bodycontent]:not(#home-bodycontent) .main .nav-item .nav-link:hover{background:#f8f3e8!important}
+#chat-bubble{display:none!important}

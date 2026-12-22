@@ -13,3 +13,5 @@ html.sr-bright-home #home-bodycontent #footer :is(p,address,small,h2,a,div,li,st
 html.sr-bright-home #home-bodycontent #footer h2{font:400 28px/1.2 Caslon,Georgia,serif!important;color:#14232b!important;text-transform:none!important;letter-spacing:0!important}
 html.sr-bright-home #home-bodycontent #footer a{color:#86601a!important}
 html.sr-bright-home #home-bodycontent #footer .social i{color:#14232b!important;background:none!important;border-color:#a9b1b3!important}
+#chat-bubble{display:none!important}
+@media(max-width:820px){html.sr-bright-home .page-wrapper~div:has(>iframe[title='Chat widget']){display:none!important}}
