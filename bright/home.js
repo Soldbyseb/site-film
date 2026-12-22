@@ -48,7 +48,7 @@ canvas{opacity:0}canvas.on{opacity:1}
 
 .band{padding:clamp(88px,13vw,200px) var(--gr) 0 var(--g)}
 #about{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,120px);align-items:end}
-#about figure{background:#0d1218;overflow:hidden}
+#about figcaption{margin-top:10px;font-size:13px;color:var(--soft)}
 #about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
 #about h2{font-size:clamp(42px,5.4vw,88px)}
 #about p{margin-top:28px;max-width:46ch;font-size:19px;color:var(--soft)}
@@ -127,7 +127,7 @@ const HTML=()=>`<header id="top"><a class="me" href="#top">Sebastian Rivera<smal
  <p class="fine">Computer-generated film, not a listing</p>
 </div></section>
 
-<section class="band" id="about"><figure><img src="https://dtzulyujzhqiu.cloudfront.net/jennifercoacoarealtygroup12628/profiles/1787764469.png" alt="Sebastian Rivera, smiling, in a white shirt"></figure><div><h2>If it’s not a good move for you, I’ll say so</h2><p>I’m Sebastian. I’m licensed in Massachusetts and New Hampshire and I work with The Coa Group at eXp Realty, out of Haverhill.</p><p>I built my own path from the ground up, and I bring that discipline to every client. When I’m not working I’m at the gym or with my family.</p><div class="acts"><a class="btn" href="tel:+19789948669">Call (978) 994-8669</a><a class="alt" href="sms:+19789948669">Text me</a></div></div></section>
+<section class="band" id="about"><figure><img src="https://dtzulyujzhqiu.cloudfront.net/jennifercoacoarealtygroup12628/profiles/1787764469.png" alt="Sebastian Rivera, smiling, in a white shirt"><figcaption>Licensed in Massachusetts and New Hampshire</figcaption></figure><div><h2>If it’s not a good move for you, I’ll say so</h2><p>I know what it’s like to pack up, move and start over. Nobody handed me a map, so I built my path from the ground up.</p><p>That’s how I work with you. We figure out where you are, where you want to be, and what it really takes to get there. If the answer is “not yet,” I’ll tell you that too, and we’ll make a plan.</p><div class="acts"><a class="btn" href="tel:+19789948669">Call (978) 994-8669</a><a class="alt" href="sms:+19789948669">Text me</a></div></div></section>
 
 <section class="band" id="reviews"><blockquote><i>“</i>Sebastian at the Coa Realty Group is the best.<i>”</i></blockquote><p class="who">Tashana, bought in Lawrence</p><div class="q2"><q>Everyone is so welcoming, professional, and supportive.</q><p class="who">Karina C., Google review of the team</p></div></section>
 
