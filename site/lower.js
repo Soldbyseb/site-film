@@ -40,7 +40,10 @@
         var m = /([A-Z][a-z]+ \d{1,2},? \d{4})/.exec((p.querySelector('.post-meta') || p).textContent), age = m ? (Date.now() - Date.parse(m[1])) / 864e5 : 0;
         if (i > 1 || (i === 1 && age > 120)) p.style.setProperty('display', 'none', 'important'); else shown++;
       });
-      if (shown === 1) posts.classList.add('lw-one');
+      if (shown === 1) { posts.classList.add('lw-one'); var ph = posts.querySelector('h1'); if (ph) ph.textContent = 'From the blog'; }
+      /* previews end on a full sentence */
+      setTimeout(function () { [].forEach.call(posts.querySelectorAll('.post-content'), function (p) {
+        if (p.querySelector('a,img')) return; var t = p.textContent.trim(), m = t.match(/^[\s\S]*[a-z%][.!?](?=\s|$)/); if (m && m[0].length > 60) p.textContent = m[0]; }); }, 1200);
     }
     [].forEach.call(d.querySelectorAll('.cover input'), function (i) { if (/^City, Area/.test(i.placeholder)) i.placeholder = 'Town, ZIP or MLS #'; });
     /* phones: the chat bubble steps aside while someone reads the reviews and About */
