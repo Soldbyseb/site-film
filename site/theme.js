@@ -13,7 +13,7 @@ var SRF_FILM5=(function(){
   var c=d.createElement('link');c.rel='stylesheet';c.setAttribute('data-film','');c.href=base+'film.css?v=11';(d.head||d.documentElement).appendChild(c);
   var k=d.createElement('script');k.async=false;
   /* PACE: a little more scroll room between film sections, nothing else. false = preview only, open the homepage ending in #slow (undo: #noslow). true = everyone. */
-  var PACE=false;
+  var PACE=true;
   try{if(location.hash==='#slow'){sessionStorage.setItem('slow','1');sessionStorage.setItem('lower','1')}if(location.hash==='#noslow')sessionStorage.removeItem('slow');PACE=PACE||sessionStorage.getItem('slow')==='1'}catch(e){PACE=PACE||location.hash==='#slow'}
   window.SRF_PACE=PACE;
   k.src=base+'film.js?v=13';
@@ -63,7 +63,7 @@ addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','Pag
 
 /* Lower half of the homepage (site/lower.js + lower.css). LOWER=false: preview only, open the homepage ending in #lower (undo: #nolower). true = everyone. */
 (function(){
-  var LOWER=false,d=document;if(!/^\/(index\.php)?$/.test(location.pathname))return;
+  var LOWER=true,d=document;if(!/^\/(index\.php)?$/.test(location.pathname))return;
   var on=LOWER;
   try{if(location.hash==='#lower')sessionStorage.setItem('lower','1');if(location.hash==='#nolower')sessionStorage.removeItem('lower');on=on||sessionStorage.getItem('lower')==='1'}catch(e){on=on||location.hash==='#lower'}
   if(!on)return;
