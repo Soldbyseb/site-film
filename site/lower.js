@@ -82,13 +82,11 @@
     var towns = $('.kv-featured-areas-widget'), lane = towns && towns.querySelector('.kv-featured-areas-widget-inner'), pin, travel = 0;
     if (lane) {
       /* last tile: any other town, opens the search page */
-      var go = $('#srb-start article a[href*="index.php"]') || $('#srb-start article a[href^="http"]') || $('#srb-start article a.srf-txt');
+      var go = buy; /* the original Search homes link */
       if (go && !lane.querySelector('.lw-else')) {
         var more = d.createElement('a'); more.className = 'kv-featured-area lw-else'; more.href = go.href;
-        var got = [].map.call(lane.querySelectorAll('h3'), function (x) { return x.textContent.split(',')[0].trim(); });
-        var names = [].map.call(d.querySelectorAll('.service-area-link'), function (x) { return x.textContent.trim(); }).filter(function (n, i, z) { return n && n.length < 20 && got.indexOf(n) < 0 && z.indexOf(n) === i; }).slice(0, innerWidth < 768 ? 5 : 10);
         var hd = towns.querySelector('header'), all = d.createElement('a'); if (hd) { all.className = 'lw-all-towns'; all.href = go.href; all.textContent = 'Search all towns'; hd.appendChild(all); }
-        more.innerHTML = '<span class="lw-else-n"></span><span class="lw-else-t">Looking somewhere else?</span><span class="lw-else-s">Search all towns</span>'; more.firstChild.textContent = names.join(', '); lane.appendChild(more);
+        more.innerHTML = '<span class="lw-else-t">Looking somewhere else?</span><span class="lw-else-s">Search all towns</span>'; lane.appendChild(more);
       }
       towns.classList.add('lw-towns'); pin = el('lw-pin');
       while (towns.firstChild) pin.appendChild(towns.firstChild); towns.appendChild(pin);
@@ -135,7 +133,7 @@
         var r = quote.getBoundingClientRect();
         if (r.top < vh && r.bottom > 0) { var n = Math.round(Math.max(0, Math.min(1, (vh * .82 - r.top) / (vh * .5))) * words.length); if (n !== lit) { lit = n; words.forEach(function (w, i) { w.classList.toggle('on', i < n); }); } }
       }
-      if (towns) { var tr = towns.getBoundingClientRect(); if (tr.top < vh && tr.bottom > 0) lane.style.transform = 'translate3d(' + -Math.min(travel, Math.max(0, -tr.top / .7)).toFixed(1) + 'px,0,0)'; }
+      if (towns) { var tr = towns.getBoundingClientRect(); if (tr.top < vh && tr.bottom > 0) { towns.classList.toggle('lw-end', -tr.top / .7 > travel - 260); lane.style.transform = 'translate3d(' + -Math.min(travel, Math.max(0, -tr.top / .7)).toFixed(1) + 'px,0,0)'; } }
       if (close) {
         var c = close.getBoundingClientRect();
         if (c.top < vh && c.bottom > 0) {
