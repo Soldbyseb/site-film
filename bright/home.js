@@ -173,7 +173,10 @@ const tall=innerWidth/innerHeight<.8,kind=tall?'m':'d',cl=(v,a=0,b=1)=>Math.min(
 let N=1,blobs=[],live=new Map,busy=new Set,drawn=-1,pos=0,vel=0,last=0,vis=true;
 cv.width=tall?620:1600;cv.height=tall?1080:900;
 const goal=()=>calm?0:cl(-film.getBoundingClientRect().top/(film.offsetHeight-innerHeight));
-function want(i){if(i<0||i>=N||!blobs[i]||live.has(i)||busy.has(i)||busy.size>9)return;busy.add(i);createImageBitmap(blobs[i]).then(m=>{live.set(i,m)}).catch(()=>{}).finally(()=>busy.delete(i))}
+// some phones refuse the quick way of opening a picture: use a plain image instead
+const plain=b=>new Promise((ok,no)=>{const m=new Image(),u=URL.createObjectURL(b);m.onload=()=>{m.close=()=>URL.revokeObjectURL(u);ok(m)};m.onerror=no;m.src=u});
+const decode=b=>self.createImageBitmap?createImageBitmap(b).catch(()=>plain(b)):plain(b);
+function want(i){if(i<0||i>=N||!blobs[i]||live.has(i)||busy.has(i)||busy.size>9)return;busy.add(i);decode(blobs[i]).then(m=>{live.set(i,m)}).catch(()=>{}).finally(()=>busy.delete(i))}
 function near(i,has){for(let d=0;d<N;d++){if(has(i-d))return i-d;if(has(i+d))return i+d}return -1}
 function draw(x,dir){
  const c=Math.round(x),b=near(c,i=>!!blobs[i]);if(b<0)return;want(b);
@@ -211,7 +214,7 @@ addEventListener('resize',()=>{if((innerWidth/innerHeight<.8)!==tall)location.re
 if(!calm)(async()=>{try{
  N=tall?263:527;blobs=new Array(N);
  const ix=(await(await fetch(BASE+'index.json')).json())[kind];
- for(let p=0;p<5;p++){const buf=await(await fetch(BASE+kind+p+'.bin')).arrayBuffer();let o=0;for(const[i,n]of ix[p]){blobs[i]=new Blob([buf.slice(o,o+n)],{type:'image/webp'});o+=n}bar.style.transform='scaleX('+(p+1)/5+')'}
+ for(let p=0;p<5;p++){let buf;for(let t=0;;t++){try{const q=await fetch(BASE+kind+p+'.bin');if(!q.ok)throw 0;buf=await q.arrayBuffer();break}catch(e){if(t>3)throw e;await new Promise(z=>setTimeout(z,800*(t+1)))}}let o=0;for(const[i,n]of ix[p]){blobs[i]=new Blob([buf.slice(o,o+n)],{type:'image/webp'});o+=n}bar.style.transform='scaleX('+(p+1)/5+')'}
  bar.style.opacity=0}catch(e){bar.style.opacity=0}})();
 pos=goal();requestAnimationFrame(frame);
 

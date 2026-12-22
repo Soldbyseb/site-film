@@ -5,14 +5,20 @@ var SR_BRIGHT=(function(){
   var d=document,on=BRIGHT;
   try{if(location.hash==='#bright')sessionStorage.setItem('bright','1');if(location.hash==='#nobright')sessionStorage.removeItem('bright');on=on||sessionStorage.getItem('bright')==='1'}catch(e){on=on||location.hash==='#bright'}
   if(!on)return false;
-  var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/site\/theme\.js.*$/,'')+'bright/',home=/^\/(index\.php)?$/.test(location.pathname)&&!/[?&](advanced|rtype|pak|display|types|listingid|id)(=|%5B|\[)/i.test(location.search);
+  var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/site\/theme\.js.*$/,'')+'bright/',home=!!d.body&&d.body.id==='home-bodycontent';
+  /* Links from Facebook, texts and ads carry a tracking tag (?fbclid=...), and BoldTrail answers those with its search page.
+     If a tag is all there is, send the visitor to the real homepage. */
+  if(!home&&/^\/(index\.php)?$/.test(location.pathname)&&location.search){
+    var only=location.search.slice(1).split('&').every(function(q){return !q||/^(fbclid|gclid|gbraid|wbraid|msclkid|ttclid|igsh|igshid|mc_cid|mc_eid|utm_[a-z]+|ref|source|v|_ga|_gl|si)(=|$)/i.test(q)});
+    if(only){d.documentElement.style.visibility='hidden';location.replace(location.origin+'/'+location.hash);return true}
+  }
   function css(h){if(d.readyState==='loading'&&d.currentScript)d.write('<link rel="stylesheet" href="'+h+'">');else{var k=d.createElement('link');k.rel='stylesheet';k.href=h;(d.head||d.documentElement).appendChild(k)}}
   if(!home){css(base+'theme.css?v=2');d.addEventListener('DOMContentLoaded',function(){[].forEach.call(d.querySelectorAll('#footer h2'),function(h){if(h.textContent.trim()==='THE COA GROUP')h.textContent='The Coa Group'})});return true}
   d.documentElement.className+=' sr-bright-home';
   /* the old film's footer script looks for #srf by id: never let it find it */
   var real=d.getElementById;d.getElementById=function(id){return id==='srf'?null:real.apply(d,arguments)};
   css(base+'home.css?v=2');
-  var k=d.createElement('script');k.async=false;k.src=base+'home.js?v=3';(d.head||d.documentElement).appendChild(k);
+  var k=d.createElement('script');k.async=false;k.src=base+'home.js?v=4';(d.head||d.documentElement).appendChild(k);
   return true;
 })();
 /* FILM5: new house film (site/film.js), homepage only. true = live for everyone since Dec 21 2026; set false to go back to the old film. */
