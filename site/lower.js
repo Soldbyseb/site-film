@@ -10,6 +10,32 @@
     b.classList.add('lw', wide ? 'lw-wide' : 'lw-plain');
     function el(cls, tag) { var e = d.createElement(tag || 'div'); e.className = cls; return e; }
 
+    /* order: buy/sell, reviews, about, towns, newest posts, signup, the close. Listings rows and the town list are hidden in lower.css. */
+    var rev = $('#srb-rev'), about = $('#about'), posts = $('#latest-blogs'), news = $('.srb-newsletter');
+    var ps = d.querySelectorAll('#srb-start article p');
+    if (ps[0]) ps[0].textContent = 'Think you can’t afford to buy yet? Ask me. We’ll start with your budget, your timing and what’s possible right now.';
+    if (ps[1]) ps[1].textContent = 'Start with an online estimate, not an appraisal, and we’ll check it against recent sales nearby. Listing expired or didn’t sell? Let’s talk about what to change.';
+    if (about && rev) {
+      rev.parentNode.insertBefore(about, rev.nextSibling);
+      var h = about.querySelector('h1'), pic = h && getComputedStyle(h, '::after').backgroundImage;
+      if (h && /url\(/.test(pic)) {
+        var col = h.parentNode, face = el('lw-face'), bio = el('lw-bio');
+        face.style.backgroundImage = pic; face.setAttribute('role', 'img'); face.setAttribute('aria-label', 'Sebastian Rivera');
+        while (col.firstChild) bio.appendChild(col.firstChild);
+        col.appendChild(face); col.appendChild(bio); col.classList.add('lw-about');
+      }
+    }
+    if (posts && news) {
+      news.parentNode.insertBefore(posts, news);
+      [].forEach.call(posts.querySelectorAll('.container > .row > .col-lg-6'), function (p, i) { if (i > 1) p.style.setProperty('display', 'none', 'important'); });
+    }
+    [].forEach.call(d.querySelectorAll('.cover input'), function (i) { if (/^City, Area/.test(i.placeholder)) i.placeholder = 'Town, ZIP or MLS #'; });
+    /* phones: the chat bubble steps aside while someone reads the reviews and About */
+    if (innerWidth < 768 && rev) {
+      var seen = [], co = new IntersectionObserver(function (es) { es.forEach(function (e) { seen = seen.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) seen.push(e.target); }); b.classList.toggle('lw-nochat', seen.length > 0); }, { rootMargin: '-60% 0px 0px 0px' });
+      co.observe(rev); if (about) co.observe(about);
+    }
+
     /* sticky needs ancestors that don't hide overflow */
     if (wide) for (var up = $('#srb-start').parentElement; up && up !== b; up = up.parentElement) {
       var o = getComputedStyle(up);
@@ -57,7 +83,7 @@
 
     /* one-time entrances, all sizes */
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lw-in'); io.unobserve(e.target); } }); }, { threshold: .18 });
-    [].forEach.call(d.querySelectorAll('#srb-start article, #about img, .lw-quote figure:nth-child(2), .srb-q2 figure'), function (e) { e.classList.add('lw-up'); io.observe(e); });
+    [].forEach.call(d.querySelectorAll('#srb-start article, .lw-face, .lw-bio, .lw-quote figure:nth-child(2), .srb-q2 figure'), function (e) { e.classList.add('lw-up'); io.observe(e); });
     if (!wide && close) { var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { close.classList.add('lw-lit'); io2.disconnect(); } }, { threshold: .4 }); io2.observe(close); }
     if (!wide) return;
 
