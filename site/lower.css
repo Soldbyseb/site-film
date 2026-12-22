@@ -19,7 +19,7 @@ html body#home-bodycontent.lw #srb-start article>div{min-width:440px}
 
 /* reviews */
 html body#home-bodycontent.lw #srb-rev .lw-quote figure{border:0!important;padding:0!important;margin:0!important;max-width:1180px}
-html body#home-bodycontent.lw #srb-rev .lw-quote figure blockquote{font:400 clamp(28px,4.1vw,60px)/1.16 Marcellus,Georgia,serif!important;letter-spacing:-.01em;color:#f4efe6!important;background:none!important;border:0!important;padding:0!important;margin:20px 0 28px!important;text-wrap:pretty}
+html body#home-bodycontent.lw #srb-rev .lw-quote figure blockquote{font:400 clamp(28px,4.1vw,60px)/1.16 Marcellus,Georgia,serif!important;letter-spacing:-.01em;white-space:normal!important;color:#f4efe6!important;background:none!important;border:0!important;padding:0!important;margin:20px 0 28px!important}
 html body#home-bodycontent.lw-wide #srb-rev .lw-quote{height:210vh}
 html body#home-bodycontent.lw-wide #srb-rev .lw-hold{position:sticky;top:0;height:100vh;display:flex;align-items:center}
 html body#home-bodycontent.lw-wide .lw-w{opacity:.2;transition:opacity .3s linear}
@@ -31,7 +31,7 @@ html body#home-bodycontent.lw #srb-rev .lw-second figure{max-width:760px}
 
 /* towns */
 html body#home-bodycontent.lw .lw-towns header{padding:0 var(--mm) 28px!important}
-html body#home-bodycontent.lw .lw-towns .kv-featured-areas-widget-inner{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;padding:0 var(--mm)!important;margin:0!important;width:auto!important;max-width:none!important}
+html body#home-bodycontent.lw .lw-towns .kv-featured-areas-widget-inner{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:16px!important;padding:0 var(--mm)!important;margin:0!important;width:auto!important;max-width:none!important}
 html body#home-bodycontent.lw .lw-towns a.kv-featured-area{flex:0 0 auto!important;width:clamp(420px,34vw,620px)!important;max-width:none!important;height:62vh!important;margin:0!important;background-size:cover!important;background-position:center!important;border-radius:14px!important;overflow:hidden!important}
 html body#home-bodycontent.lw-wide .lw-towns .lw-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 html body#home-bodycontent.lw-wide .lw-towns .kv-featured-areas-widget-inner{width:max-content!important;will-change:transform}
@@ -64,4 +64,5 @@ html body#home-bodycontent.lw-plain .lw-close.lw-lit .lw-lamp{opacity:1}
 html body#home-bodycontent.lw .lw-frame{--fw:max(100vw,64svh);aspect-ratio:864/972;top:0;translate:-50% 0}
 html body#home-bodycontent.lw .lw-scrim{background:linear-gradient(180deg,#0b1018 0,rgba(11,16,24,0) 14%),linear-gradient(0deg,#070a10 0,#070a10 28%,rgba(7,10,16,.7) 46%,rgba(7,10,16,0) 66%)}
 }
+@media(max-width:767px){html body#home-bodycontent.lw .lw-say{bottom:116px!important}html body#home-bodycontent.lw .lw-fine{bottom:24px}}
 @media(prefers-reduced-motion:reduce){html body#home-bodycontent.lw :is(.lw-up,.lw-lamp,article>img){transition:none!important}}
