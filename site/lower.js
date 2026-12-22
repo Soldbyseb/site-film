@@ -79,7 +79,7 @@
     }
 
     /* 2. towns travel sideways */
-    var towns = $('.kv-featured-areas-widget'), lane = towns && towns.querySelector('.kv-featured-areas-widget-inner'), pin, travel = 0, SIDE = 1.25; /* SIDE: scroll needed per pixel of sideways travel; higher = slower */
+    var towns = $('.kv-featured-areas-widget'), lane = towns && towns.querySelector('.kv-featured-areas-widget-inner'), pin, travel = 0, SIDE = 1; /* SIDE: scroll needed per pixel of sideways travel; higher = slower */
     if (lane) {
       /* last tile: any other town, opens the search page */
       var go = buy; /* the original Search homes link */
