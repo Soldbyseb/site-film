@@ -31,7 +31,7 @@ html body#home-bodycontent.lw-wide .lw-towns .lw-pin{position:sticky;top:0;heigh
 html body#home-bodycontent.lw-wide .lw-towns .kv-featured-areas-widget-inner{width:max-content!important;will-change:transform}
 html body#home-bodycontent.lw-plain .lw-towns .kv-featured-areas-widget-inner{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--mm);-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px!important}
 html body#home-bodycontent.lw-plain .lw-towns .kv-featured-areas-widget-inner::-webkit-scrollbar{display:none}
-html body#home-bodycontent.lw-plain .lw-towns a.kv-featured-area{width:min(76vw,420px)!important;height:min(104vw,480px)!important;scroll-snap-align:start;scroll-snap-stop:always}
+html body#home-bodycontent.lw-plain .lw-towns a.kv-featured-area{width:min(76vw,420px)!important;height:min(104vw,480px)!important;scroll-snap-align:start}
 
 /* rhythm: one gap everywhere */
 html body#home-bodycontent.lw #srb-start{padding-bottom:88px!important}
@@ -88,7 +88,7 @@ html body#home-bodycontent.lw .lw-bar a.lw-bar-t{background:#c9a25a;color:#14100
 
 /* the close */
 html body#home-bodycontent.lw .lw-close{position:relative;background:#070a10;color:#f4efe6}
-html body#home-bodycontent.lw-wide .lw-close{height:230vh}
+html body#home-bodycontent.lw-wide .lw-close{height:190vh}
 html body#home-bodycontent.lw .lw-stage{position:relative;height:100vh;height:100svh;overflow:hidden}
 html body#home-bodycontent.lw-wide .lw-stage{position:sticky;top:0;height:100vh}
 html body#home-bodycontent.lw .lw-frame{--fw:max(100vw,177.8vh);position:absolute;left:50%;top:50%;width:var(--fw);aspect-ratio:16/9;translate:-50% -50%}

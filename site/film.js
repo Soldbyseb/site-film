@@ -35,8 +35,7 @@
     var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     var phone = innerWidth / innerHeight < 0.8, LAST = 3;
     var STOPS = [0, 113, 283, 480];                    /* film frame at each section */
-    var PACE = !!window.SRF_PACE;                      /* calmer pace (PACE switch in theme.js): longer travel and a camera speed limit */
-    var REST = PACE ? [0.45, 0.8, 0.8, 0.8] : [0.3, 0.55, 0.55, 0.45], MOVE = PACE ? [1.9, 2.2, 2.3] : [1.15, 1.3, 1.35]; /* scroll length in screens: resting on a section, travelling between */
+    var REST = [0.3, 0.55, 0.55, 0.45], MOVE = window.SRF_PACE ? [1.6, 1.8, 1.9] : [1.15, 1.3, 1.35]; /* scroll length in screens: resting on a section, travelling between */
     var from = [], to = [], y = 0;
     REST.forEach(function (r, i) { from[i] = y; to[i] = y += r; y += MOVE[i] || 0; });
     var TOTAL = y;
@@ -155,19 +154,12 @@
       var w = where();
       if (reduced) { cur = STOPS[w.sec]; } else {
         var gap = w.f - cur; if (Math.abs(gap) > 0.4) dirn = gap > 0 ? 1 : -1;
-        var step = gap * (1 - Math.exp(-dt * (PACE ? 6 : 11)));
-        if (PACE) { var cap = 85 * dt; step = Math.max(-cap, Math.min(cap, step)); } /* film frames per second, however hard the swipe */
-        cur += step; if (Math.abs(w.f - cur) < 0.03) cur = w.f;
+        cur += gap * (1 - Math.exp(-dt * 11)); if (Math.abs(w.f - cur) < 0.03) cur = w.f;
         var t = now / 1000, k = 1.034 + 0.02 * Math.sin(t * 0.37 - 1.2);
         cam.style.transform = 'translate3d(' + (0.55 * Math.sin(t * 0.29)).toFixed(4) + '%,' + (0.45 * Math.sin(t * 0.23 + 1)).toFixed(4) + '%,0) scale(' + k.toFixed(5) + ')';
       }
       draw(cur);
       light(!reduced && w.stop >= 0 && Math.abs(cur - STOPS[w.stop]) < 0.6 && idles[w.stop].readyState >= 2 ? w.stop : -1);
-      if (PACE && !reduced) { /* words and menu follow the camera, not the finger */
-        for (var g = 0; g < LAST - 1 && cur >= STOPS[g + 1]; g++);
-        var u = (cur - STOPS[g]) / (STOPS[g + 1] - STOPS[g]);
-        w.say = u < 0.084 ? g : u > 0.862 ? g + 1 : -1; w.sec = u < 0.5 ? g : g + 1;
-      }
       showText(w.say);
       if (near !== w.sec || !btns[0].dataset.r) { btns[0].dataset.r = 1; near = w.sec; btns.forEach(function (b, i) { if (i === near) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
     }

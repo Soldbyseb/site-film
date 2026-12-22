@@ -12,11 +12,11 @@ var SRF_FILM5=(function(){
   var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'');
   var c=d.createElement('link');c.rel='stylesheet';c.setAttribute('data-film','');c.href=base+'film.css?v=11';(d.head||d.documentElement).appendChild(c);
   var k=d.createElement('script');k.async=false;
-  /* PACE: slower film swipes. false = preview only, open the homepage ending in #slow (undo: #noslow). true = everyone. */
+  /* PACE: a little more scroll room between film sections, nothing else. false = preview only, open the homepage ending in #slow (undo: #noslow). true = everyone. */
   var PACE=false;
   try{if(location.hash==='#slow'){sessionStorage.setItem('slow','1');sessionStorage.setItem('lower','1')}if(location.hash==='#noslow')sessionStorage.removeItem('slow');PACE=PACE||sessionStorage.getItem('slow')==='1'}catch(e){PACE=PACE||location.hash==='#slow'}
   window.SRF_PACE=PACE;
-  k.src=base+'film.js?v=12';
+  k.src=base+'film.js?v=13';
   (d.head||d.documentElement).appendChild(k);
   return true;
 })();
@@ -68,6 +68,6 @@ addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','Pag
   try{if(location.hash==='#lower')sessionStorage.setItem('lower','1');if(location.hash==='#nolower')sessionStorage.removeItem('lower');on=on||sessionStorage.getItem('lower')==='1'}catch(e){on=on||location.hash==='#lower'}
   if(!on)return;
   var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'');
-  var c=d.createElement('link');c.rel='stylesheet';c.href=base+'lower.css?v=14';(d.head||d.documentElement).appendChild(c);
-  var k=d.createElement('script');k.async=false;k.src=base+'lower.js?v=12';(d.head||d.documentElement).appendChild(k);
+  var c=d.createElement('link');c.rel='stylesheet';c.href=base+'lower.css?v=15';(d.head||d.documentElement).appendChild(c);
+  var k=d.createElement('script');k.async=false;k.src=base+'lower.js?v=13';(d.head||d.documentElement).appendChild(k);
 })();
