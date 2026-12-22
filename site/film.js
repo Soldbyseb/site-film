@@ -43,6 +43,32 @@
     if (!d.querySelector('link[data-film]')) {
       var l = d.createElement('link'); l.rel = 'stylesheet'; l.setAttribute('data-film', ''); l.href = 'https://site-film.pages.dev/site/film.css'; d.head.appendChild(l);
     }
+    /* phones: no scroll-driven film at all. Four full-screen live scenes, stacked, on completely normal scrolling */
+    if (phone) {
+      var PB = window.SRF_PHONE || 'https://site-film.pages.dev/v8/';
+      root.classList.add('live', 'stack');
+      ['srf-poster', 'srf-film', 'srf-reel', 'srf-shade', 'srf-top', 'srf-load'].forEach(function (n) { var e = $(n); if (e) e.remove(); });
+      var panels = secs.map(function (s, i) {
+        var p = d.createElement('div'), im = d.createElement('img'), v = d.createElement('video');
+        p.className = 'srf-panel'; im.src = PB + 'p' + i + '.jpg';
+        im.alt = ['Digital rendering of a modern home lit up at dusk above a village, seen from the air', 'Front entry of the rendered home at dusk', 'Living room of the rendered home with a fire burning', 'Pool terrace of the rendered home with fire bowls lit'][i];
+        v.muted = v.defaultMuted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+        v.src = PB + 'p' + i + '.mp4'; v.addEventListener('playing', function () { v.classList.add('on'); });
+        p.appendChild(im); p.appendChild(v); if (s) p.appendChild(s); stage.appendChild(p); return p;
+      });
+      if (note) panels[0].appendChild(note);
+      function run(p, on) { var v = p.querySelector('video'); if (on) { var q = v.play(); if (q) q.catch(function () {}); } else v.pause(); }
+      var seen = [];
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var i = panels.indexOf(e.target); seen[i] = e.isIntersecting; run(e.target, e.isIntersecting && !d.hidden);
+          if (e.intersectionRatio > 0.3 && secs[i]) secs[i].classList.add('on');
+        });
+      }, { threshold: [0, 0.31] });
+      panels.forEach(function (p) { io.observe(p); });
+      d.addEventListener('visibilitychange', function () { panels.forEach(function (p, i) { run(p, !!seen[i] && !d.hidden); }); });
+      return;
+    }
     function size(el, n) { el.style.setProperty('height', n * 100 + 'vh', 'important'); el.style.setProperty('height', n * 100 + 'lvh', 'important'); }
     size(stage, 1); size(track, 1 + TOTAL);
     /* BoldTrail's wrapper hides overflow, which stops the film from staying in place while you scroll */
