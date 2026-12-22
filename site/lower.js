@@ -14,7 +14,7 @@
     var rev = $('#srb-rev'), about = $('#about'), posts = $('#latest-blogs'), news = $('.srb-newsletter');
     var ps = d.querySelectorAll('#srb-start article p');
     if (ps[0]) ps[0].textContent = 'Think you can’t afford to buy yet? Ask me. We’ll start with your budget, your timing and what’s possible right now.';
-    if (ps[1]) ps[1].textContent = 'Start with an online estimate, not an appraisal, and we’ll check it against recent sales nearby. Listing expired or didn’t sell? Let’s talk about what to change.';
+    if (ps[1]) ps[1].textContent = 'Start with an online estimate, not an appraisal. Listing expired or didn’t sell? Let’s talk about what to change.';
     if (about && rev) {
       rev.parentNode.insertBefore(about, rev.nextSibling);
       var h = about.querySelector('h1'), pic = h && getComputedStyle(h, '::after').backgroundImage;

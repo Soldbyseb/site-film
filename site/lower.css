@@ -46,11 +46,13 @@ html body#home-bodycontent.lw.lw-nochat .widget-visible{visibility:hidden!import
 /* about */
 html body#home-bodycontent.lw #about>.background-white{padding:104px 0 72px!important}
 html body#home-bodycontent.lw #about .lw-about{display:grid!important;grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;gap:clamp(40px,6vw,96px)!important;align-items:center}
+html body#home-bodycontent.lw #about .lw-about>.lw-face{grid-area:1/1/2/2!important;margin:0!important}
+html body#home-bodycontent.lw #about .lw-about>.lw-bio{grid-area:1/2/2/3!important;margin:0!important}
 html body#home-bodycontent.lw #about .lw-face{height:min(68vh,640px);border-radius:16px;background-size:cover;background-position:50% 18%}
 html body#home-bodycontent.lw #about .lw-bio h1{position:static!important;width:auto!important;height:auto!important;margin:0 0 28px!important}
 html body#home-bodycontent.lw #about .lw-bio h1::after{display:none!important;content:none!important}
 html body#home-bodycontent.lw #about .lw-bio p{max-width:60ch}
-@media(max-width:767px){html body#home-bodycontent.lw #about .lw-about{grid-template-columns:minmax(0,1fr)!important;gap:32px!important}html body#home-bodycontent.lw #about .lw-face{height:auto;aspect-ratio:1/1.08}html body#home-bodycontent.lw #about>.background-white{padding:72px 0 56px!important}}
+@media(max-width:767px){html body#home-bodycontent.lw #about .lw-about{grid-template-columns:minmax(0,1fr)!important;gap:32px!important}html body#home-bodycontent.lw #about .lw-about>.lw-bio{grid-area:2/1/3/2!important}html body#home-bodycontent.lw #about .lw-face{height:auto;aspect-ratio:1/1.08}html body#home-bodycontent.lw #about>.background-white{padding:72px 0 56px!important}}
 
 /* the close */
 html body#home-bodycontent.lw .lw-close{position:relative;background:#070a10;color:#f4efe6}
