@@ -1,6 +1,6 @@
 /* BRIGHT: the new bright site (Dec 22 2026), homepage and every other page. true = live for everyone. false = the dark site is back,
    and only a browser that opens a page ending in #bright sees the new one (undo: #nobright). Files: bright/ and v10/. */
-var BRIGHT=false;
+var BRIGHT=true;
 var SR_BRIGHT=(function(){
   var d=document,on=BRIGHT;
   try{if(location.hash==='#bright')sessionStorage.setItem('bright','1');if(location.hash==='#nobright')sessionStorage.removeItem('bright');on=on||sessionStorage.getItem('bright')==='1'}catch(e){on=on||location.hash==='#bright'}
