@@ -1,5 +1,5 @@
-/* FILM5: scroll-stepped video hero (site/film.js), homepage only. false = today's behaviour; preview with #film5, undo with #nofilm5. */
-var FILM5=false;
+/* FILM5: new house film (site/film.js), homepage only. true = live for everyone since Dec 21 2026; set false to go back to the old film. */
+var FILM5=true;
 var SRF_FILM5=(function(){
   var d=document;if(!/^\/(index\.php)?$/.test(location.pathname))return false;
   var on=FILM5;
