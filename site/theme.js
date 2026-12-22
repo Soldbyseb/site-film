@@ -10,9 +10,9 @@ var SRF_FILM5=(function(){
   var real=d.getElementById;
   d.getElementById=function(id){return id==='srf'?null:real.apply(d,arguments)};
   var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'');
-  var c=d.createElement('link');c.rel='stylesheet';c.setAttribute('data-film','');c.href=base+'film.css?v=10';(d.head||d.documentElement).appendChild(c);
+  var c=d.createElement('link');c.rel='stylesheet';c.setAttribute('data-film','');c.href=base+'film.css?v=11';(d.head||d.documentElement).appendChild(c);
   var k=d.createElement('script');k.async=false;
-  k.src=base+'film.js?v=10';
+  k.src=base+'film.js?v=11';
   (d.head||d.documentElement).appendChild(k);
   return true;
 })();

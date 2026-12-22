@@ -122,4 +122,4 @@ html #home-bodycontent #srf.live.stack #srf-say1{bottom:64px}
 html #home-bodycontent #srf.live.stack #srf-say4 .srf-low{margin:0}
 html #home-bodycontent #srf.live.stack #srf-say4 p{margin:16px 0 0}
 html #home-bodycontent.srf-on #srf.stack #srf-note{z-index:2;left:20px;right:20px;bottom:20px;text-align:left}
-html #srf.stack .srf-panel:nth-child(3)>:is(img,video){height:76%}
+html #srf.stack .srf-panel:nth-child(3)>:is(img,video){height:76%;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
