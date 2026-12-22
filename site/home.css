@@ -40,3 +40,6 @@ html body#home-bodycontent.srf-on :is(.post-read-more a,.service-area-link,#foot
 
 /* Newsletter section: past Coa Group listing photo instead of the rendering */
 html #home-bodycontent.srf-on section.srb-newsletter{background-image:linear-gradient(rgb(11,16,24) 0,rgba(11,16,24,0) 26%),linear-gradient(0deg,rgb(11,16,24) 0,rgba(11,16,24,.8) 26%,rgba(11,16,24,0) 48%),linear-gradient(90deg,rgba(11,16,24,.85) 0,rgba(11,16,24,.25) 55%),linear-gradient(rgba(11,16,24,.35),rgba(11,16,24,.35)),url("https://site-film.pages.dev/v2/newsletter.jpg")!important;background-size:auto,auto,auto,auto,cover!important;background-position:0 0,0 0,0 0,0 0,50% 40%!important}
+
+/* MLS line under listing headings */
+html #home-bodycontent.srf-on .listings .page-header .srb-mls{margin:8px 0 0!important;font:400 15px/24px Figtree,system-ui,sans-serif!important;color:#c9c5bc!important}
