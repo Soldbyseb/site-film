@@ -17,17 +17,13 @@ html body#home-bodycontent.lw #srb-start article>img{height:clamp(360px,54vh,560
 html body#home-bodycontent.lw #srb-start article>div{min-width:440px}
 }
 
-/* reviews */
-html body#home-bodycontent.lw #srb-rev .lw-quote figure{border:0!important;padding:0!important;margin:0!important;max-width:1180px}
-html body#home-bodycontent.lw #srb-rev .lw-quote figure blockquote{font:400 clamp(28px,4.1vw,60px)/1.16 Marcellus,Georgia,serif!important;letter-spacing:-.01em;white-space:normal!important;color:#f4efe6!important;background:none!important;border:0!important;padding:0!important;margin:20px 0 28px!important}
-html body#home-bodycontent.lw-wide #srb-rev .lw-quote{height:210vh}
-html body#home-bodycontent.lw-wide #srb-rev .lw-hold{position:sticky;top:0;height:100vh;display:flex;align-items:center}
-html body#home-bodycontent.lw-wide .lw-w{opacity:.2;transition:opacity .3s linear}
+/* reviews: his two clients side by side, the short one large */
+html body#home-bodycontent.lw #srb-rev .lw-quote{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;gap:clamp(40px,6vw,96px)!important;align-items:start;border:0!important;padding:24px 0 56px!important;margin:0!important}
+html body#home-bodycontent.lw #srb-rev .lw-quote figure{border:0!important;padding:0!important;margin:0!important;max-width:none!important}
+html body#home-bodycontent.lw #srb-rev .lw-quote figure:first-child blockquote{font:400 clamp(28px,3.3vw,56px)/1.18 Marcellus,Georgia,serif!important;letter-spacing:-.01em;white-space:normal!important;color:#f4efe6!important;background:none!important;border:0!important;padding:0!important;margin:16px 0 24px!important}
+html body#home-bodycontent.lw-wide .lw-w{opacity:.22;transition:opacity .3s linear}
 html body#home-bodycontent.lw-wide .lw-w.on{opacity:1}
-html body#home-bodycontent.lw-plain #srb-rev .lw-quote{padding:8px 0 40px}
-html body#home-bodycontent.lw #srb-rev .lw-second{display:block!important}
-html body#home-bodycontent.lw #srb-rev .lw-second figure{max-width:760px}
-@media(min-width:992px){html body#home-bodycontent.lw #srb-rev .lw-second figure{margin-left:auto!important}}
+@media(max-width:991px){html body#home-bodycontent.lw #srb-rev .lw-quote{grid-template-columns:minmax(0,1fr)!important;padding:8px 0 40px!important}}
 
 /* towns */
 html body#home-bodycontent.lw .lw-towns header{padding:0 var(--mm) 28px!important}

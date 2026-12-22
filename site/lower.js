@@ -19,8 +19,7 @@
     /* 1. the first review, one word at a time */
     var q1 = $('#srb-rev .srb-q:not(.srb-q2) figure'), words = [], quote;
     if (q1) {
-      quote = el('lw-quote'); var hold = el('lw-hold'), row = q1.parentNode; row.parentNode.insertBefore(quote, row); quote.appendChild(hold); hold.appendChild(q1);
-      row.classList.add('lw-second');
+      quote = q1.parentNode; quote.classList.add('lw-quote');
       var bq = q1.querySelector('blockquote'), txt = bq.textContent.trim().split(/\s+/); bq.textContent = '';
       txt.forEach(function (w, i) { var s = el('lw-w', 'span'); s.textContent = w; bq.appendChild(s); if (i < txt.length - 1) bq.appendChild(d.createTextNode(' ')); words.push(s); });
     }
@@ -58,7 +57,7 @@
 
     /* one-time entrances, all sizes */
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lw-in'); io.unobserve(e.target); } }); }, { threshold: .18 });
-    [].forEach.call(d.querySelectorAll('#srb-start article, #about img, .lw-second figure, .srb-q2 figure'), function (e) { e.classList.add('lw-up'); io.observe(e); });
+    [].forEach.call(d.querySelectorAll('#srb-start article, #about img, .lw-quote figure:nth-child(2), .srb-q2 figure'), function (e) { e.classList.add('lw-up'); io.observe(e); });
     if (!wide && close) { var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { close.classList.add('lw-lit'); io2.disconnect(); } }, { threshold: .4 }); io2.observe(close); }
     if (!wide) return;
 
@@ -69,7 +68,7 @@
       queued = false; var vh = innerHeight;
       if (quote) {
         var r = quote.getBoundingClientRect();
-        if (r.top < vh && r.bottom > 0) { var n = Math.round((prog(quote, vh) * 1.18) * words.length); if (n !== lit) { lit = n; words.forEach(function (w, i) { w.classList.toggle('on', i < n); }); } }
+        if (r.top < vh && r.bottom > 0) { var n = Math.round(Math.max(0, Math.min(1, (vh * .82 - r.top) / (vh * .5))) * words.length); if (n !== lit) { lit = n; words.forEach(function (w, i) { w.classList.toggle('on', i < n); }); } }
       }
       if (towns) { var tr = towns.getBoundingClientRect(); if (tr.top < vh && tr.bottom > 0) lane.style.transform = 'translate3d(' + -Math.min(travel, Math.max(0, -tr.top)).toFixed(1) + 'px,0,0)'; }
       if (close) {
