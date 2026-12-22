@@ -1,0 +1,15 @@
+@font-face{font-family:Caslon;src:url(../v10/fonts/libre-caslon-condensed-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Caslon;font-style:italic;src:url(../v10/fonts/libre-caslon-condensed-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Sans;font-weight:400 700;src:url(../v10/fonts/instrument-sans-latin-wght-normal.woff2) format('woff2');font-display:swap}
+html.sr-bright-home{background:#fdfdfb!important}
+html.sr-bright-home #home-bodycontent{background:#fdfdfb!important;margin:0!important;padding:0!important;overflow-x:clip!important}
+html.sr-bright-home #home-bodycontent{--hand:pointer}
+html.sr-bright-home #home-bodycontent .page-wrapper>:not(#footer,.modal){display:none!important}
+html.sr-bright-home #home-bodycontent .page-wrapper{background:none!important;overflow:visible!important}
+html.sr-bright-home:not(.sr-ready) #footer{visibility:hidden}
+html.sr-bright-home #home-bodycontent #footer,html.sr-bright-home #home-bodycontent #footer :is(.footer-wrapper,.footer-inner,.footer-top,.footer-bottom){background:#fdfdfb!important;border-color:#dcdfdd!important;box-shadow:none!important}
+html.sr-bright-home #home-bodycontent #footer{border-top:1px solid #c2a05a!important}
+html.sr-bright-home #home-bodycontent #footer :is(p,address,small,h2,a,div,li,strong,span):not(:where([class*=goog],[class*=goog] *)){font-family:Sans,system-ui,sans-serif!important;color:#4d5c64!important}
+html.sr-bright-home #home-bodycontent #footer h2{font:400 28px/1.2 Caslon,Georgia,serif!important;color:#14232b!important;text-transform:none!important;letter-spacing:0!important}
+html.sr-bright-home #home-bodycontent #footer a{color:#86601a!important}
+html.sr-bright-home #home-bodycontent #footer .social i{color:#14232b!important;background:none!important;border-color:#a9b1b3!important}

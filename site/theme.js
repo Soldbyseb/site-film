@@ -1,6 +1,23 @@
+/* BRIGHT: the new bright site (Dec 22 2026), homepage and every other page. true = live for everyone. false = the dark site is back,
+   and only a browser that opens a page ending in #bright sees the new one (undo: #nobright). Files: bright/ and v10/. */
+var BRIGHT=false;
+var SR_BRIGHT=(function(){
+  var d=document,on=BRIGHT;
+  try{if(location.hash==='#bright')sessionStorage.setItem('bright','1');if(location.hash==='#nobright')sessionStorage.removeItem('bright');on=on||sessionStorage.getItem('bright')==='1'}catch(e){on=on||location.hash==='#bright'}
+  if(!on)return false;
+  var base=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/site\/theme\.js.*$/,'')+'bright/',home=/^\/(index\.php)?$/.test(location.pathname)&&!/[?&](advanced|rtype|pak|display|types|listingid|id)(=|%5B|\[)/i.test(location.search);
+  function css(h){if(d.readyState==='loading'&&d.currentScript)d.write('<link rel="stylesheet" href="'+h+'">');else{var k=d.createElement('link');k.rel='stylesheet';k.href=h;(d.head||d.documentElement).appendChild(k)}}
+  if(!home){css(base+'theme.css?v=1');return true}
+  d.documentElement.className+=' sr-bright-home';
+  /* the old film's footer script looks for #srf by id: never let it find it */
+  var real=d.getElementById;d.getElementById=function(id){return id==='srf'?null:real.apply(d,arguments)};
+  css(base+'home.css?v=1');
+  var k=d.createElement('script');k.async=false;k.src=base+'home.js?v=1';(d.head||d.documentElement).appendChild(k);
+  return true;
+})();
 /* FILM5: new house film (site/film.js), homepage only. true = live for everyone since Dec 21 2026; set false to go back to the old film. */
 var FILM5=true;
-var SRF_FILM5=(function(){
+var SRF_FILM5=(function(){if(SR_BRIGHT)return;
   var d=document;if(!/^\/(index\.php)?$/.test(location.pathname))return false;
   var on=FILM5;
   try{if(location.hash==='#film5')sessionStorage.setItem('film5','1');if(location.hash==='#nofilm5')sessionStorage.removeItem('film5');on=on||sessionStorage.getItem('film5')==='1'}catch(e){on=on||location.hash==='#film5'}
@@ -21,14 +38,14 @@ var SRF_FILM5=(function(){
   return true;
 })();
 /* Dec 20 2026: one-swipe-per-section turned OFF (Sebastian asked to go back to the old site). Blocks those scroll handlers on the homepage so it scrolls like before. Delete this block to undo. */
-(function(){var hp=/^\/(index\.php)?$/.test(location.pathname);if(!hp||SRF_FILM5)return;
+(function(){if(SR_BRIGHT)return;var hp=/^\/(index\.php)?$/.test(location.pathname);if(!hp||SRF_FILM5)return;
 var stop=function(e){e.stopImmediatePropagation()};
 ['wheel','touchmove','touchend'].forEach(function(t){addEventListener(t,stop,{passive:true})});
 addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','PageUp',' '].indexOf(e.key)>-1)e.stopImmediatePropagation()});
 })();
 /* Loads the dark theme on every page of Sebastian's BoldTrail site except the homepage.
    LIVE=false: only a browser that opened a page ending in #look sees it. LIVE=true: everyone. */
-(function(){
+(function(){if(SR_BRIGHT)return;
   var LIVE=true,d=document,on=LIVE;
   try{if(location.hash==='#look')sessionStorage.setItem('look','1');if(location.hash==='#nolook')sessionStorage.removeItem('look');on=on||sessionStorage.getItem('look')==='1'}catch(e){on=on||location.hash==='#look'}
   if(!on)return;
@@ -37,7 +54,7 @@ addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','Pag
   else{var k=d.createElement('link');k.rel='stylesheet';k.href=h;(d.head||d.documentElement).appendChild(k)}
 })();
 /* Dec 20 2026 homepage polish (unslop pass): loads site/home.css and cleans up template text on the homepage only. Delete this block to undo. */
-(function(){var d=document;if(!/^\/(index\.php)?$/.test(location.pathname))return;
+(function(){if(SR_BRIGHT)return;var d=document;if(!/^\/(index\.php)?$/.test(location.pathname))return;
   var h=(d.currentScript&&d.currentScript.src||'https://site-film.pages.dev/site/theme.js').replace(/theme\.js.*$/,'home.css');
   var k=d.createElement('link');k.rel='stylesheet';k.href=h;(d.head||d.documentElement).appendChild(k);
   function txt(sel,from,to){[].forEach.call(d.querySelectorAll(sel),function(e){if(e.textContent.replace(/\s+/g,' ').trim()===from)e.textContent=to})}
@@ -62,7 +79,7 @@ addEventListener('keydown',function(e){if(['ArrowDown','ArrowUp','PageDown','Pag
 })();
 
 /* Lower half of the homepage (site/lower.js + lower.css). LOWER=false: preview only, open the homepage ending in #lower (undo: #nolower). true = everyone. */
-(function(){
+(function(){if(SR_BRIGHT)return;
   var LOWER=true,d=document;if(!/^\/(index\.php)?$/.test(location.pathname))return;
   var on=LOWER;
   try{if(location.hash==='#lower')sessionStorage.setItem('lower','1');if(location.hash==='#nolower')sessionStorage.removeItem('lower');on=on||sessionStorage.getItem('lower')==='1'}catch(e){on=on||location.hash==='#lower'}
