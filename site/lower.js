@@ -79,7 +79,7 @@
     }
 
     /* 2. towns travel sideways */
-    var towns = $('.kv-featured-areas-widget'), lane = towns && towns.querySelector('.kv-featured-areas-widget-inner'), pin, travel = 0;
+    var towns = $('.kv-featured-areas-widget'), lane = towns && towns.querySelector('.kv-featured-areas-widget-inner'), pin, travel = 0, SIDE = 1.25; /* SIDE: scroll needed per pixel of sideways travel; higher = slower */
     if (lane) {
       /* last tile: any other town, opens the search page */
       var go = buy; /* the original Search homes link */
@@ -92,7 +92,7 @@
       while (towns.firstChild) pin.appendChild(towns.firstChild); towns.appendChild(pin);
       if (wide) lane.addEventListener('focusin', function (e) {
         var t = e.target.closest('a'); if (!t || !t.matches(':focus-visible') || !travel) return;
-        pin.scrollLeft = 0; scrollTo(0, towns.getBoundingClientRect().top + scrollY + Math.min(travel, Math.max(0, t.offsetLeft - 80)) * .7);
+        pin.scrollLeft = 0; scrollTo(0, towns.getBoundingClientRect().top + scrollY + Math.min(travel, Math.max(0, t.offsetLeft - 80)) * SIDE);
       });
     }
 
@@ -124,7 +124,7 @@
     if (!wide && close) { var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { close.classList.add('lw-lit'); io2.disconnect(); } }, { threshold: .4 }); io2.observe(close); }
     if (!wide) return;
 
-    function measure() { travel = lane ? Math.max(0, lane.scrollWidth - pin.clientWidth) : 0; if (towns) towns.style.setProperty('height', innerHeight + travel * .7 + 'px', 'important'); }
+    function measure() { travel = lane ? Math.max(0, lane.scrollWidth - pin.clientWidth) : 0; if (towns) towns.style.setProperty('height', innerHeight + travel * SIDE + 'px', 'important'); }
     function prog(e, vh) { var r = e.getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))); }
     var ease = function (t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, queued = false, lit = -1;
     function frame() {
@@ -133,7 +133,7 @@
         var r = quote.getBoundingClientRect();
         if (r.top < vh && r.bottom > 0) { var n = Math.round(Math.max(0, Math.min(1, (vh * .82 - r.top) / (vh * .5))) * words.length); if (n !== lit) { lit = n; words.forEach(function (w, i) { w.classList.toggle('on', i < n); }); } }
       }
-      if (towns) { var tr = towns.getBoundingClientRect(); if (tr.top < vh && tr.bottom > 0) { towns.classList.toggle('lw-end', -tr.top / .7 > travel - 260); lane.style.transform = 'translate3d(' + -Math.min(travel, Math.max(0, -tr.top / .7)).toFixed(1) + 'px,0,0)'; } }
+      if (towns) { var tr = towns.getBoundingClientRect(); if (tr.top < vh && tr.bottom > 0) { towns.classList.toggle('lw-end', -tr.top / SIDE > travel - 260); lane.style.transform = 'translate3d(' + -Math.min(travel, Math.max(0, -tr.top / SIDE)).toFixed(1) + 'px,0,0)'; } }
       if (close) {
         var c = close.getBoundingClientRect();
         if (c.top < vh && c.bottom > 0) {
