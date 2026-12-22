@@ -15,6 +15,13 @@
     var ps = d.querySelectorAll('#srb-start article p');
     if (ps[0]) ps[0].textContent = 'Think you can’t afford to buy yet? Ask me. We’ll start with your budget, your timing and what’s possible right now.';
     if (ps[1]) ps[1].textContent = 'Start with an online estimate, not an appraisal. Listing expired or didn’t sell? Let’s talk about what to change.';
+    /* buyers: talking to him is the main step, searching is the second one. On phones it opens a text. */
+    var buy = $('#srb-start article a.srf-btn'), askB = $('#srb-start article a.srf-txt');
+    if (buy && askB) { buy.className = 'srf-txt'; askB.className = 'srf-btn'; askB.parentNode.insertBefore(askB, buy); }
+    if (innerWidth < 768) [].forEach.call(d.querySelectorAll('#srb-start article a[href^="mailto:"]'), function (a, i) {
+      a.href = 'sms:+19789948669?&body=' + encodeURIComponent(i ? 'Hi Sebastian, I have a question about selling my home.' : 'Hi Sebastian, I have a question about buying a home.'); });
+    function note() { var n = $('.srb-note'); if (n) n.textContent = n.textContent.replace('Buy, sell and signup photos', 'Buy and sell photos'); }
+    note(); setTimeout(note, 1500); addEventListener('load', note);
     if (about && rev) {
       rev.parentNode.insertBefore(about, rev.nextSibling);
       var h = about.querySelector('h1'), pic = h && getComputedStyle(h, '::after').backgroundImage;
@@ -27,7 +34,13 @@
     }
     if (posts && news) {
       news.parentNode.insertBefore(posts, news);
-      [].forEach.call(posts.querySelectorAll('.container > .row > .col-lg-6'), function (p, i) { if (i > 1) p.style.setProperty('display', 'none', 'important'); });
+/* newest two at most, and nothing older than four months next to a fresh one */
+      var shown = 0;
+      [].forEach.call(posts.querySelectorAll('.container > .row > .col-lg-6'), function (p, i) {
+        var m = /([A-Z][a-z]+ \d{1,2},? \d{4})/.exec((p.querySelector('.post-meta') || p).textContent), age = m ? (Date.now() - Date.parse(m[1])) / 864e5 : 0;
+        if (i > 1 || (i === 1 && age > 120)) p.style.setProperty('display', 'none', 'important'); else shown++;
+      });
+      if (shown === 1) posts.classList.add('lw-one');
     }
     [].forEach.call(d.querySelectorAll('.cover input'), function (i) { if (/^City, Area/.test(i.placeholder)) i.placeholder = 'Town, ZIP or MLS #'; });
     /* phones: the chat bubble steps aside while someone reads the reviews and About */

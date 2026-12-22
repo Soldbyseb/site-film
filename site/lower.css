@@ -39,7 +39,18 @@ html body#home-bodycontent.lw-plain .lw-towns a.kv-featured-area{width:min(76vw,
 html body#home-bodycontent.lw #srb-start{padding-bottom:88px!important}
 html body#home-bodycontent.lw #srb-rev{padding-bottom:0!important}
 html body#home-bodycontent.lw #latest-blogs{padding:40px 0 0!important}
-html body#home-bodycontent.lw .srb-newsletter{margin-top:72px!important;min-height:min(620px,72vh)!important}
+html body#home-bodycontent.lw .srb-newsletter{margin:96px 0 0!important;min-height:0!important;padding:0!important;background:#0b1018!important}
+html body#home-bodycontent.lw .srb-newsletter .wrap{border-top:1px solid rgba(244,239,230,.14);margin:0 var(--mm)!important;padding:72px 0 88px!important;width:auto!important;max-width:none!important}
+@media(min-width:992px){html body#home-bodycontent.lw .srb-newsletter .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(40px,6vw,96px)!important;align-items:center}
+html body#home-bodycontent.lw .srb-newsletter .wrap>*{margin:0!important;max-width:none!important;width:auto!important}
+html body#home-bodycontent.lw #latest-blogs.lw-one .container>.row{align-items:start!important}
+html body#home-bodycontent.lw #latest-blogs.lw-one .container>.row>h1{grid-column:1!important;padding:0!important}
+html body#home-bodycontent.lw #latest-blogs.lw-one .container>.row>.col-lg-6{grid-column:2!important}
+html body#home-bodycontent.lw #latest-blogs.lw-one .post{padding-top:0!important;border:0!important}
+html body#home-bodycontent.lw #listing_search_form>.row>.form-group{flex:0 0 140px!important;width:140px!important;max-width:none!important}
+html body#home-bodycontent.lw #listing_search_form>.row>.form-group:first-child{flex:1 1 0!important;width:auto!important;min-width:0}
+html body#home-bodycontent.lw #listing_search_form>.row>.form-group:nth-child(2){flex-basis:270px!important;width:270px!important}}
+html body#home-bodycontent.lw #latest-blogs .post-title h2,html body#home-bodycontent.lw #latest-blogs .post-title h2 a{font:400 clamp(24px,2.1vw,34px)/1.2 Marcellus,Georgia,serif!important}
 html body#home-bodycontent.lw .page-wrapper>.listings,html body#home-bodycontent.lw .page-wrapper>.p-t-3.p-b-3.background-white{display:none!important}
 html body#home-bodycontent.lw.lw-nochat div:has(>iframe[title="Chat widget"]){opacity:0!important;pointer-events:none!important}
 
