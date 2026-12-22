@@ -67,6 +67,9 @@
       if (/hidden|auto|scroll/.test(o.overflowX + o.overflowY)) { up.style.setProperty('overflow', 'visible', 'important'); up.style.setProperty('overflow', 'clip visible', 'important'); }
     }
 
+    /* card photos: fetch them early so the reveal never opens on an empty box */
+    [].forEach.call(d.querySelectorAll('#srb-start article>img'), function (i) { i.loading = 'eager'; });
+
     /* 1. the first review, one word at a time */
     var q1 = $('#srb-rev .srb-q:not(.srb-q2) figure'), words = [], quote;
     if (q1) {
@@ -83,7 +86,7 @@
       if (go && !lane.querySelector('.lw-else')) {
         var more = d.createElement('a'); more.className = 'kv-featured-area lw-else'; more.href = go.href;
         var got = [].map.call(lane.querySelectorAll('h3'), function (x) { return x.textContent.split(',')[0].trim(); });
-        var names = [].map.call(d.querySelectorAll('.service-area-link'), function (x) { return x.textContent.trim(); }).filter(function (n, i, z) { return n && n.length < 20 && got.indexOf(n) < 0 && z.indexOf(n) === i; }).slice(0, 10);
+        var names = [].map.call(d.querySelectorAll('.service-area-link'), function (x) { return x.textContent.trim(); }).filter(function (n, i, z) { return n && n.length < 20 && got.indexOf(n) < 0 && z.indexOf(n) === i; }).slice(0, innerWidth < 768 ? 5 : 10);
         var hd = towns.querySelector('header'), all = d.createElement('a'); if (hd) { all.className = 'lw-all-towns'; all.href = go.href; all.textContent = 'Search all towns'; hd.appendChild(all); }
         more.innerHTML = '<span class="lw-else-n"></span><span class="lw-else-t">Looking somewhere else?</span><span class="lw-else-s">Search all towns</span>'; more.firstChild.textContent = names.join(', '); lane.appendChild(more);
       }
@@ -109,7 +112,7 @@
         box += '<img class="lw-lamp" alt="" style="--i:' + i + ';-webkit-mask-image:' + m + ';mask-image:' + m + '" src="' + base + 'lit' + sfx + '" loading="lazy" decoding="async">';
       });
       box += '<img class="lw-lamp lw-all" alt="" style="--i:5" src="' + base + 'lit' + sfx + '" loading="lazy" decoding="async"></div><div class="lw-scrim"></div>' +
-        '<div class="lw-say"><h2>When you’re ready, I’ll get the door</h2><p>Buying, selling, or just have a question. You’ll get me, not a call center.</p><a class="srf-btn" href="tel:+19789948669">Call (978) 994-8669</a><a class="lw-text" href="sms:+19789948669">Text me</a></div>' +
+        '<div class="lw-say"><h2>When you’re ready, I’ll get the door</h2><p>Buying, selling, or just have a question. You’ll get me, not a call center.</p><div class="lw-acts"><a class="srf-btn" href="tel:+19789948669">Call (978) 994-8669</a><a class="lw-text" href="sms:+19789948669">Text me</a></div></div>' +
         '<p class="lw-fine">Sebastian Rivera, The Coa Group at eXp Realty. House is a digital rendering.</p></div>';
       close.innerHTML = box; foot.parentNode.insertBefore(close, foot);
       lamps = [].slice.call(close.querySelectorAll('.lw-lamp')); 
