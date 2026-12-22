@@ -1,11 +1,11 @@
 /* Film hero and homepage finish (Dec 21 2026). Loaded by film.js only while the new film is on.
    Direction: dusk in the Merrimack Valley. Ink surfaces, warm window light as the one accent, soft 10/14px corners. */
-html #home-bodycontent.srf-on{--ink:#0b1018;--card:#131a26;--line:rgba(244,239,230,.12);--text:#f4efe6;--soft:#c9c5bc;--gold:#c9a25a;--ease:cubic-bezier(.22,1,.36,1);--m:clamp(20px,4vw,56px)}
+html #home-bodycontent.srf-on{--ink:#0b1018;--card:#131a26;--line:rgba(244,239,230,.12);--text:#f4efe6;--soft:#c9c5bc;--gold:#c9a25a;--ease:cubic-bezier(.22,1,.36,1);--m:clamp(20px,4vw,56px);--bar:calc(100lvh - 100svh)}
 
 /* film layers */
 html #srf-cam{position:absolute;inset:0;will-change:transform;transform:scale(1.03)}
 html #srf .srf-layer{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;display:block;border:0;pointer-events:none}
-html #srf .srf-still.on,html #srf .srf-idle.on{opacity:1}
+html #srf :is(.srf-still,.srf-frames,.srf-idle).on{opacity:1}
 html #srf .srf-idle{transition:opacity .3s linear}
 html #srf .srf-move{transition:opacity .4s linear}
 html #srf .srf-move.on{opacity:1;transition-duration:.22s}
@@ -18,7 +18,7 @@ html #srf.live #srf-top{display:none}
 html #srf.live #srf-shade{background:linear-gradient(0deg,#0b1018 0,rgba(11,16,24,.5) 14%,rgba(11,16,24,0) 36%),radial-gradient(90% 90% at 0 100%,rgba(7,10,16,.78) 0,rgba(7,10,16,.42) 38%,rgba(7,10,16,0) 68%),linear-gradient(180deg,rgba(7,10,16,.5) 0,rgba(7,10,16,0) 18%)}
 
 /* words */
-html #srf.live .srf-say{opacity:1!important;visibility:hidden;pointer-events:none;transition:visibility 0s .3s;bottom:clamp(88px,13vh,136px);left:var(--m)}
+html #srf.live .srf-say{opacity:1!important;visibility:hidden;pointer-events:none;transition:visibility 0s .3s;bottom:calc(clamp(88px,13vh,136px) + var(--bar));left:var(--m)}
 html #srf.live .srf-say.on{visibility:visible;pointer-events:auto;transition:visibility 0s}
 html #srf.live .srf-say :is(h1,h2,p,a){opacity:0;translate:0 0;transition:opacity .28s linear,background-color .16s}
 html #srf.live .srf-say.on :is(h1,h2,p,a){opacity:1;animation:srfin .8s var(--ease) both}
@@ -31,18 +31,18 @@ html #home-bodycontent #srf.live .srf-say h2{font-size:clamp(38px,5vw,76px);line
 html #srf.live .srf-say p{font-size:18px;line-height:28px;margin-top:16px;color:#e6dfd3}
 html #srf a.srf-go,html #home-bodycontent.srf-on :is(a.srf-btn,.srb-call,#qs-submit,#mc-embedded-subscribe){border-radius:10px!important}
 html #srf a.srf-go{margin-top:24px;padding:0 24px;min-height:48px;line-height:48px;font-size:16px}
-html #srf.live #srf-say4{left:0;right:0;bottom:clamp(88px,13vh,136px);top:clamp(120px,17vh,184px)}
+html #srf.live #srf-say4{left:0;right:0;bottom:calc(clamp(88px,13vh,136px) + var(--bar));top:clamp(120px,17vh,184px)}
 html #srf.live #srf-say4 .srf-alt{padding:0;line-height:48px;font-size:16px}
 
 /* section links, bottom right, with the rendering note under them */
-html #srf-steps{position:absolute;z-index:30;right:calc(var(--m) + 72px);bottom:52px;display:flex;gap:4px}
+html #srf-steps{position:absolute;z-index:30;right:calc(var(--m) + 72px);bottom:calc(52px + var(--bar));display:flex;gap:4px}
 html #srf-steps button{position:relative;height:44px;min-height:0;min-width:0;margin:0;padding:0 12px;border:0;background:none;box-shadow:none;color:rgba(244,239,230,.72);font:500 15px/44px Figtree,system-ui,sans-serif;text-transform:none;letter-spacing:0;cursor:pointer;transition:color .16s}
 html #srf-steps button::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;border-radius:2px;background:rgba(244,239,230,.28);transition:background-color .3s}
 html #srf-steps button:hover,html #srf-steps button[aria-current]{color:#f4efe6}
 html #srf-steps button[aria-current]::after{background:var(--gold)}
 html #srf-steps button:last-child{padding-right:0}#srf-steps button:last-child::after{right:0}
 :is(#srf-steps button,#srf a):focus-visible{outline:2px solid #f4efe6;outline-offset:3px;border-radius:6px}
-html #home-bodycontent.srf-on #srf #srf-note{position:absolute;z-index:29;right:calc(var(--m) + 72px);bottom:24px;margin:0;padding:0;background:none!important;color:rgba(244,239,230,.72);font:400 13px/20px Figtree,system-ui,sans-serif;text-align:right}
+html #home-bodycontent.srf-on #srf #srf-note{position:absolute;z-index:29;right:calc(var(--m) + 72px);bottom:calc(24px + var(--bar));margin:0;padding:0;background:none!important;color:rgba(244,239,230,.72);font:400 13px/20px Figtree,system-ui,sans-serif;text-align:right}
 
 /* header: one row on the same margins as everything else */
 @media(min-width:992px){
@@ -91,13 +91,13 @@ html #home-bodycontent.srf-on #header img.logo{border-radius:8px}
 html #home-bodycontent.srf-on #header .navbar-toggler{border-radius:10px!important}
 }
 @media(max-width:767px){
-html #srf.live .srf-say{bottom:112px;right:20px;width:auto}
-html #srf.live #srf-say4{bottom:112px;top:120px}
+html #srf.live .srf-say{bottom:calc(112px + var(--bar));right:20px;width:auto}
+html #srf.live #srf-say4{bottom:calc(112px + var(--bar));top:120px}
 html #srf.live .srf-say p{font-size:17px;line-height:26px}
-html #srf-steps{left:20px;right:92px;bottom:44px;gap:8px}
+html #srf-steps{left:20px;right:92px;bottom:calc(44px + var(--bar));gap:8px}
 html #srf-steps button,html #srf-steps button:last-child{flex:1;padding:0;font-size:14px;text-align:left}
 html #srf-steps button::after,html #srf-steps button:last-child::after{left:0;right:0}
-html #home-bodycontent.srf-on #srf #srf-note{left:20px;right:92px;bottom:18px;text-align:left;font-size:12px}
+html #home-bodycontent.srf-on #srf #srf-note{left:20px;right:92px;bottom:calc(18px + var(--bar));text-align:left;font-size:12px}
 html #home-bodycontent.srf-on #listing_search_form .form-group{padding:0 4px!important}
 }
 @media(prefers-reduced-motion:reduce){#srf.live .srf-say.on :is(h1,h2,p,a){animation:none}}
