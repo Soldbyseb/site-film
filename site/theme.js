@@ -13,6 +13,7 @@ var SR_BRIGHT=(function(){
     if(only){d.documentElement.style.visibility='hidden';location.replace(location.origin+'/'+location.hash);return true}
   }
   function css(h){if(d.readyState==='loading'&&d.currentScript)d.write('<link rel="stylesheet" href="'+h+'">');else{var k=d.createElement('link');k.rel='stylesheet';k.href=h;(d.head||d.documentElement).appendChild(k)}}
+  var cu=d.createElement('script');cu.async=true;cu.src=base+'cursor.js?v=1';(d.head||d.documentElement).appendChild(cu);
   if(!home){css(base+'theme.css?v=2');d.addEventListener('DOMContentLoaded',function(){[].forEach.call(d.querySelectorAll('#footer h2'),function(h){if(h.textContent.trim()==='THE COA GROUP')h.textContent='The Coa Group'})});return true}
   d.documentElement.className+=' sr-bright-home';
   /* the old film's footer script looks for #srf by id: never let it find it */
