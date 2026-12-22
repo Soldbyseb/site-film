@@ -45,6 +45,11 @@
     }
     function size(el, n) { el.style.setProperty('height', n * 100 + 'vh', 'important'); el.style.setProperty('height', n * 100 + 'lvh', 'important'); }
     size(stage, 1); size(track, 1 + TOTAL);
+    /* BoldTrail's wrapper hides overflow, which stops the film from staying in place while you scroll */
+    for (var up = root.parentElement; up && up !== d.body; up = up.parentElement) {
+      var o = getComputedStyle(up);
+      if (/hidden|auto|scroll/.test(o.overflowX + o.overflowY)) { up.style.setProperty('overflow', 'visible', 'important'); up.style.setProperty('overflow', 'clip visible', 'important'); }
+    }
     root.classList.add('live');
     ['srf-poster', 'srf-film', 'srf-reel'].forEach(function (n) { var e = $(n); if (e) e.remove(); });
     if (note) stage.appendChild(note);
