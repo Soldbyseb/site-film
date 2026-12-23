@@ -19,7 +19,7 @@ var SR_BRIGHT=(function(){
   /* the old film's footer script looks for #srf by id: never let it find it */
   var real=d.getElementById;d.getElementById=function(id){return id==='srf'?null:real.apply(d,arguments)};
   css(base+'home.css?v=2');
-  var k=d.createElement('script');k.async=false;k.src=base+'home.js?v=5';(d.head||d.documentElement).appendChild(k);
+  var k=d.createElement('script');k.async=false;k.src=base+'home.js?v=6';(d.head||d.documentElement).appendChild(k);
   return true;
 })();
 /* FILM5: new house film (site/film.js), homepage only. true = live for everyone since Dec 21 2026; set false to go back to the old film. */

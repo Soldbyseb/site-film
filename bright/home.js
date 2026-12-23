@@ -2,6 +2,10 @@
    Lives in its own shadow root, so BoldTrail's styles can't reach it. BoldTrail's footer (MLS disclaimers) stays below it. */
 (function(){
 const A=(document.currentScript?document.currentScript.src:'https://site-film.pages.dev/bright/home.js').replace(/bright\/home\.js.*$/,'v10/');
+// porch railing repair (Dec 23 2026): the drone part of the film, redone so the railing and columns match the close-up.
+// PORCH=false: preview only, open the homepage ending in #porch. true = everyone.
+const PORCH=false;let porch=PORCH;try{if(location.hash==='#porch')sessionStorage.setItem('porch','1');porch=porch||sessionStorage.getItem('porch')==='1'}catch(e){porch=porch||location.hash==='#porch'}
+const A1=porch?A.replace(/v10\/$/,'v11/'):A;
 const CSS=`
 :host{all:initial;display:block;color-scheme:light;--paper:#fdfdfb;--ink:#14232b;--soft:#4d5c64;--line:#d5dadb;--sea:#1f5a73;--gold:#c2a05a;--gold-lt:#f8dda2;--gold-dk:#86601a;--g:max(5vw,20px,env(safe-area-inset-left,0px));--gr:max(5vw,20px,env(safe-area-inset-right,0px));--e:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -123,7 +127,7 @@ nav .drop a{display:flex;padding:0 20px}nav .drop a:hover{color:var(--gold-dk)}n
 const HTML=()=>`<header id="top"><a class="me" href="#top">Sebastian Rivera<small>The Coa Group at eXp Realty</small></a><nav aria-label="Main"><a data-l="search">Search homes</a><a href="#ways">Buy or sell</a><a href="#towns">Towns</a><a class="k" href="tel:+19789948669"><span class="l">(978) 994-8669</span><span class="c">Call me</span></a><details><summary>Menu</summary><div class="drop"><a class="sm" data-l="search">Search homes</a><a class="sm" href="#ways">Buy or sell</a><a class="sm" href="#towns">Towns</a><a href="#about">About me</a><a data-p="blog.php">Blog</a><a data-p="resources.php">Resources</a><a data-p="contact.php">Contact</a><a data-p="login.php">Log in</a></div></details></nav></header>
 <main>
 <section id="film" aria-label="Welcome"><div id="stage">
- <div id="shot"><picture><source media="(max-aspect-ratio:4/5)" srcset="${A}film/first-m.jpg"><img id="still" src="${A}film/first.jpg" alt="Computer-generated aerial view of a shingled house on a rocky point above the ocean" style="width:100%;height:100%;object-fit:cover"></picture><canvas aria-hidden="true"></canvas><div id="shade"></div><div id="bar"></div></div>
+ <div id="shot"><picture><source media="(max-aspect-ratio:4/5)" srcset="${A1}film/first-m.jpg"><img id="still" src="${A1}film/first.jpg" alt="Computer-generated aerial view of a shingled house on a rocky point above the ocean" style="width:100%;height:100%;object-fit:cover"></picture><canvas aria-hidden="true"></canvas><div id="shade"></div><div id="bar"></div></div>
  <div id="frame"></div>
  <div class="say on" id="s1"><h1>Come on in</h1><p>I’m Sebastian. I help people buy and sell homes in Massachusetts and southern New Hampshire.</p><div class="acts"><a class="btn au" data-l="search">Search homes</a><a class="alt" data-l="value">What’s mine worth?</a></div></div>
  <div class="say" id="s2"><h2>Buying your first?</h2><p>Think you can’t afford it yet? Ask me. We’ll start with your budget, your timing and what’s possible right now.</p><div class="acts"><a class="btn w" data-l="contact">Ask me about buying</a></div></div>
@@ -218,8 +222,8 @@ says.forEach((s,i)=>s.addEventListener('focusin',()=>{if(!s.classList.contains('
 addEventListener('resize',()=>{if((innerWidth/innerHeight<.8)!==tall)location.reload()});
 if(!calm)(async()=>{try{
  N=tall?263:527;blobs=new Array(N);
- const ix=(await(await fetch(BASE+'index.json')).json())[kind];
- for(let p=0;p<5;p++){let buf;for(let t=0;;t++){try{const q=await fetch(BASE+kind+p+'.bin');if(!q.ok)throw 0;buf=await q.arrayBuffer();break}catch(e){if(t>3)throw e;await new Promise(z=>setTimeout(z,800*(t+1)))}}let o=0;for(const[i,n]of ix[p]){blobs[i]=new Blob([buf.slice(o,o+n)],{type:'image/webp'});o+=n}bar.style.transform='scaleX('+(p+1)/5+')'}
+ const ix=(await(await fetch(A1+'film/index.json')).json())[kind];
+ for(let p=0;p<5;p++){let buf;for(let t=0;;t++){try{const q=await fetch((p<2?A1+'film/':BASE)+kind+p+'.bin');if(!q.ok)throw 0;buf=await q.arrayBuffer();break}catch(e){if(t>3)throw e;await new Promise(z=>setTimeout(z,800*(t+1)))}}let o=0;for(const[i,n]of ix[p]){blobs[i]=new Blob([buf.slice(o,o+n)],{type:'image/webp'});o+=n}bar.style.transform='scaleX('+(p+1)/5+')'}
  bar.style.opacity=0}catch(e){bar.style.opacity=0}})();
 pos=goal();requestAnimationFrame(frame);
 
