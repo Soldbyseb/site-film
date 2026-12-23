@@ -5,11 +5,11 @@
     FACE='https://dtzulyujzhqiu.cloudfront.net/jennifercoacoarealtygroup12628/profiles/1787764469.png';
   var CSS="@font-face{font-family:SrSans;src:url("+A+"fonts/instrument-sans-latin-wght-normal.woff2) format('woff2');font-weight:400 700}@font-face{font-family:SrCaslon;src:url("+A+"fonts/libre-caslon-condensed-latin-400-normal.woff2) format('woff2')}"+
    "html body,html body *:not(svg):not(svg *):not(i){font-family:SrSans,system-ui,sans-serif!important;letter-spacing:0!important}"+
-   "html body .tawk-max-container{border-radius:3px!important;background:#fdfdfb!important;border:1px solid #d5dadb!important;box-sizing:border-box!important}"+
+   "html body .tawk-max-container{border-radius:3px!important;background:#fff!important;border:1px solid #d5dadb!important;box-sizing:border-box!important}"+
    "html body .tawk-toolbar,html body .tawk-overlay-header{background:#14232b!important;color:#fff!important;border-radius:0!important;border-bottom:2px solid #c2a05a!important;min-height:64px!important}"+
-   "html body .tawk-toolbar p.tawk-toolbar-agent-name{font:400 25px/1.1 SrCaslon,Georgia,serif!important;color:#fff!important}"+
+   "html body .tawk-toolbar p.tawk-toolbar-agent-name{font:400 25px/1.45 SrCaslon,Georgia,serif!important;color:#fff!important}@media(max-width:335px){html body .tawk-toolbar p.tawk-toolbar-agent-name{font-size:21px!important}}"+
    "html body .tawk-toolbar button,html body .tawk-toolbar button svg{color:#fff!important;fill:#fff!important}"+
-   "html body .tawk-chat-panel,html body .tawk-main-panel,html body .tawk-body,html body .tawk-max-content{background:#fdfdfb!important}"+
+   "html body .tawk-chat-panel,html body .tawk-main-panel,html body .tawk-body,html body .tawk-max-content,html body .tawk-chat-panel-inner,html body .tawk-router-view{background:#fff!important}"+
    "html body .tawk-chat-bubble{border-radius:2px!important;font-size:15px!important;line-height:1.5!important;padding:12px 14px!important;box-shadow:none!important}"+
    "html body .tawk-agent-chat-bubble,html body .tawk-agent-chat-bubble *{background:#f3eee2!important;color:#14232b!important}"+
    "html body .tawk-visitor-chat-bubble,html body .tawk-visitor-chat-bubble *{background:#14232b!important;color:#fff!important}"+

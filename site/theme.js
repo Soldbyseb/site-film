@@ -14,11 +14,11 @@ var SR_BRIGHT=(function(){
   }
   function css(h){if(d.readyState==='loading'&&d.currentScript)d.write('<link rel="stylesheet" href="'+h+'">');else{var k=d.createElement('link');k.rel='stylesheet';k.href=h;(d.head||d.documentElement).appendChild(k)}}
   /* NEXT (Dec 23 2026): repaired porch film, plain fast cursor, tidy listing buttons, search opens on the local area.
-     false = preview only, open any page ending in #next (undo: #nonext). true = everyone. */
-  var NEXT=false;
+     true = live for everyone since Dec 23 2026. false = back to how it was, preview with #next. */
+  var NEXT=true;
   try{if(location.hash==='#next')sessionStorage.setItem('next','1');if(location.hash==='#nonext')sessionStorage.removeItem('next');NEXT=NEXT||sessionStorage.getItem('next')==='1'}catch(e){NEXT=NEXT||location.hash==='#next'}
   window.SR_NEXT=NEXT;
-  if(NEXT){var ch=d.createElement('script');ch.async=true;ch.src=base+'chat.js?v=3';(d.head||d.documentElement).appendChild(ch)}
+  if(NEXT){var ch=d.createElement('script');ch.async=true;ch.src=base+'chat.js?v=4';(d.head||d.documentElement).appendChild(ch)}
   if(!NEXT){var cu=d.createElement('script');cu.async=true;cu.src=base+'cursor.js?v=1';(d.head||d.documentElement).appendChild(cu)}
   if(!home){css(base+'theme.css?v=2');if(NEXT)css(base+'next.css?v=3');d.addEventListener('DOMContentLoaded',function(){[].forEach.call(d.querySelectorAll('#footer h2'),function(h){if(h.textContent.trim()==='THE COA GROUP')h.textContent='The Coa Group'})});return true}
   d.documentElement.className+=' sr-bright-home';
