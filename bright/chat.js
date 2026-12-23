@@ -33,20 +33,25 @@
   }
   /* tawk.to flips its window on and off in one frame. Glide it instead, both ways. */
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
+  /* phones: the chat stays a small button until someone taps it. tawk.to may try to open itself or show a preview; next.css keeps those off screen. */
+  var H=d.documentElement,phone=function(){return innerWidth<=820||(window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches)};
+  function shut(){var T=window.Tawk_API;try{if(T&&T.minimize)T.minimize()}catch(e){}}
   function glide(f,doc){
     var shown=f.style.display!=='none',leaving=null,R=doc.documentElement;
     function look(){if(f.style.getPropertyValue('border-radius')!=='3px')f.style.setProperty('border-radius','3px','important');
       if(f.style.getPropertyValue('box-shadow').indexOf('20, 35, 43')<0)f.style.setProperty('box-shadow','0 18px 48px rgba(20, 35, 43, .2)','important')}
     look();f.style.transformOrigin='100% 100%';
+    if(shown&&phone()&&!H.classList.contains('sr-chat-on'))setTimeout(shut,0);
     new MutationObserver(function(){
       look();var on=f.style.display!=='none';
+      if(phone()&&on&&!leaving&&!H.classList.contains('sr-chat-on')){shown=true;setTimeout(shut,0);return}
       if(calm||!f.animate){shown=on;return}
       if(leaving)return;
       if(on&&!shown){shown=true;R.classList.remove('sr-open');R.classList.add('sr-still');void R.offsetWidth;R.classList.remove('sr-still');R.classList.add('sr-open');setTimeout(function(){R.classList.remove('sr-open')},1400);
         f.animate([{translate:'0 30px',scale:'.965',filter:'opacity(0)'},{translate:'0 0',scale:'1',filter:'opacity(1)'}],{duration:460,easing:E})}
-      else if(!on&&shown){shown=false;f.style.setProperty('display','block','important');
+      else if(!on&&shown){shown=false;if(phone()&&!H.classList.contains('sr-chat-on'))return;f.style.setProperty('display','block','important');
         leaving=f.animate([{translate:'0 0',scale:'1',filter:'opacity(1)'},{translate:'0 22px',scale:'.975',filter:'opacity(0)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
-        var a=leaving,end=function(){if(leaving!==a)return;f.style.setProperty('display','none','important');a.cancel();setTimeout(function(){leaving=null;if(f.style.display!=='none'&&!shown){shown=true}},0)};a.onfinish=end;setTimeout(end,320)}
+        var a=leaving,end=function(){if(leaving!==a)return;H.classList.remove('sr-chat-on');f.style.setProperty('display','none','important');a.cancel();setTimeout(function(){leaving=null;if(f.style.display!=='none'&&!shown){shown=true}},0)};a.onfinish=end;setTimeout(end,320)}
     }).observe(f,{attributes:true,attributeFilter:['style']});
   }
   function dress(){
@@ -55,7 +60,7 @@
       if(!doc||!doc.head||!doc.body||doc.getElementById('sr-chat'))return;
       var s=doc.createElement('style');s.id='sr-chat';s.textContent=CSS;doc.head.appendChild(s);words(doc);
       if(doc.querySelector('.tawk-max-container'))glide(f,doc);
-      else if(doc.querySelector('.tawk-min-container')){f.style.setProperty('filter','drop-shadow(0 5px 12px rgba(20,35,43,.28))');if(!calm&&f.animate)f.animate([{scale:'.4',opacity:0},{scale:'1',opacity:1}],{duration:500,easing:E})}
+      else if(doc.querySelector('.tawk-min-container')){f.classList.add('sr-launch');['pointerdown','keydown','click'].forEach(function(k){doc.addEventListener(k,function(e){if(k!=='keydown'||e.key==='Enter'||e.key===' ')H.classList.add('sr-chat-on')},true)});f.style.setProperty('filter','drop-shadow(0 5px 12px rgba(20,35,43,.28))');if(!calm&&f.animate)f.animate([{scale:'.4',opacity:0},{scale:'1',opacity:1}],{duration:500,easing:E})}
       new MutationObserver(function(){words(doc)}).observe(doc.body,{childList:true,subtree:true,characterData:true});
     });
   }
