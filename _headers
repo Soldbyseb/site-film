@@ -34,6 +34,6 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable
 
-/v11/*
+/v12/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable

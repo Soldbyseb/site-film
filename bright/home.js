@@ -2,10 +2,8 @@
    Lives in its own shadow root, so BoldTrail's styles can't reach it. BoldTrail's footer (MLS disclaimers) stays below it. */
 (function(){
 const A=(document.currentScript?document.currentScript.src:'https://site-film.pages.dev/bright/home.js').replace(/bright\/home\.js.*$/,'v10/');
-// porch railing repair (Dec 23 2026): the drone part of the film, redone so the railing and columns match the close-up.
-// PORCH=false: preview only, open the homepage ending in #porch. true = everyone.
-const PORCH=false;let porch=PORCH;try{if(location.hash==='#porch')sessionStorage.setItem('porch','1');porch=porch||sessionStorage.getItem('porch')==='1'}catch(e){porch=porch||location.hash==='#porch'}
-const A1=porch?A.replace(/v10\/$/,'v11/'):A;
+// Dec 23 2026: the drone part of the film, repaired so the porch (railing, columns, window, lamp, chairs) is the same all the way in
+const A1=window.SR_NEXT?A.replace(/v10\/$/,'v12/'):A;
 const CSS=`
 :host{all:initial;display:block;color-scheme:light;--paper:#fdfdfb;--ink:#14232b;--soft:#4d5c64;--line:#d5dadb;--sea:#1f5a73;--gold:#c2a05a;--gold-lt:#f8dda2;--gold-dk:#86601a;--g:max(5vw,20px,env(safe-area-inset-left,0px));--gr:max(5vw,20px,env(safe-area-inset-right,0px));--e:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -170,7 +168,7 @@ if(form){form.querySelectorAll('input,button').forEach(e=>e.removeAttribute('sty
 if(!posts.length&&!form)root.getElementById('blog').remove();
 
 const S=location.origin+'/',$=q=>root.querySelector(q),$$=q=>[...root.querySelectorAll(q)];
-const L={search:S+'index.php?advanced=1&types%5B%5D=1&types%5B%5D=2&types%5B%5D=3&beds=0&baths=0&min=150000&max=750000&sortby=listings.listingdate+DESC&rtype=map',value:S+'seller/valuation/',contact:S+'contact.php',post:S+'blog/Manchester%2C+NH+Market+Update%3A+What+November%27s+Numbers+Mean+for+You'};
+const L={search:S+'index.php?advanced=1&types%5B%5D=1&types%5B%5D=2&types%5B%5D=3&beds=0&baths=0&min=150000&max=750000&sortby=listings.listingdate+DESC&rtype=map'+(window.SR_NEXT?'&polygons%5B%5D=-71.60%2C43.00%2C-71.50%2C43.06%2C-71.36%2C43.04%2C-71.25%2C42.92%2C-71.00%2C42.87%2C-70.98%2C42.76%2C-71.05%2C42.62%2C-71.20%2C42.56%2C-71.43%2C42.55%2C-71.50%2C42.70%2C-71.58%2C42.85%2C-71.60%2C43.00':''),value:S+'seller/valuation/',contact:S+'contact.php',post:S+'blog/Manchester%2C+NH+Market+Update%3A+What+November%27s+Numbers+Mean+for+You'};
 $$('[data-l]').forEach(a=>a.href=L[a.dataset.l]);$$('[data-p]').forEach(a=>a.href=S+a.dataset.p);
 const T=[['ma','Haverhill','g30_drt7qkec'],['ma','Methuen','g30_drt7h53z','Methuen+Town'],['ma','Lawrence','g30_drt6utkg'],['ma','Boston','g30_drt2zfr7'],['nh','Manchester','g30_drthw1pd'],['nh','Nashua','g30_drt5jnjz'],['nh','Concord','g30_drtjgtgv'],['nh','Exeter','plc-3301525300']];
 for(const[s,n,k,d]of T){const li=document.createElement('li'),a=document.createElement('a');a.textContent=n;a.href=S+'index?advanced=1&rtype=map&display='+(d||n)+'&pak=city:'+k+'&beds=0&baths=0&min=0&max=100000000';li.append(a);$('#'+s).append(li)}

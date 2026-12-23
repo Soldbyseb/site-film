@@ -13,13 +13,18 @@ var SR_BRIGHT=(function(){
     if(only){d.documentElement.style.visibility='hidden';location.replace(location.origin+'/'+location.hash);return true}
   }
   function css(h){if(d.readyState==='loading'&&d.currentScript)d.write('<link rel="stylesheet" href="'+h+'">');else{var k=d.createElement('link');k.rel='stylesheet';k.href=h;(d.head||d.documentElement).appendChild(k)}}
-  var cu=d.createElement('script');cu.async=true;cu.src=base+'cursor.js?v=1';(d.head||d.documentElement).appendChild(cu);
-  if(!home){css(base+'theme.css?v=2');d.addEventListener('DOMContentLoaded',function(){[].forEach.call(d.querySelectorAll('#footer h2'),function(h){if(h.textContent.trim()==='THE COA GROUP')h.textContent='The Coa Group'})});return true}
+  /* NEXT (Dec 23 2026): repaired porch film, plain fast cursor, tidy listing buttons, search opens on the local area.
+     false = preview only, open any page ending in #next (undo: #nonext). true = everyone. */
+  var NEXT=false;
+  try{if(location.hash==='#next')sessionStorage.setItem('next','1');if(location.hash==='#nonext')sessionStorage.removeItem('next');NEXT=NEXT||sessionStorage.getItem('next')==='1'}catch(e){NEXT=NEXT||location.hash==='#next'}
+  window.SR_NEXT=NEXT;
+  if(!NEXT){var cu=d.createElement('script');cu.async=true;cu.src=base+'cursor.js?v=1';(d.head||d.documentElement).appendChild(cu)}
+  if(!home){css(base+'theme.css?v=2');if(NEXT)css(base+'next.css?v=1');d.addEventListener('DOMContentLoaded',function(){[].forEach.call(d.querySelectorAll('#footer h2'),function(h){if(h.textContent.trim()==='THE COA GROUP')h.textContent='The Coa Group'})});return true}
   d.documentElement.className+=' sr-bright-home';
   /* the old film's footer script looks for #srf by id: never let it find it */
   var real=d.getElementById;d.getElementById=function(id){return id==='srf'?null:real.apply(d,arguments)};
-  css(base+'home.css?v=2');
-  var k=d.createElement('script');k.async=false;k.src=base+'home.js?v=6';(d.head||d.documentElement).appendChild(k);
+  css(base+'home.css?v=2');if(NEXT)css(base+'next.css?v=1');
+  var k=d.createElement('script');k.async=false;k.src=base+'home.js?v=7';(d.head||d.documentElement).appendChild(k);
   return true;
 })();
 /* FILM5: new house film (site/film.js), homepage only. true = live for everyone since Dec 21 2026; set false to go back to the old film. */
