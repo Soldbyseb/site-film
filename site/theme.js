@@ -18,7 +18,7 @@ var SR_BRIGHT=(function(){
   var NEXT=false;
   try{if(location.hash==='#next')sessionStorage.setItem('next','1');if(location.hash==='#nonext')sessionStorage.removeItem('next');NEXT=NEXT||sessionStorage.getItem('next')==='1'}catch(e){NEXT=NEXT||location.hash==='#next'}
   window.SR_NEXT=NEXT;
-  if(NEXT){var ch=d.createElement('script');ch.async=true;ch.src=base+'chat.js?v=1';(d.head||d.documentElement).appendChild(ch)}
+  if(NEXT){var ch=d.createElement('script');ch.async=true;ch.src=base+'chat.js?v=2';(d.head||d.documentElement).appendChild(ch)}
   if(!NEXT){var cu=d.createElement('script');cu.async=true;cu.src=base+'cursor.js?v=1';(d.head||d.documentElement).appendChild(cu)}
   if(!home){css(base+'theme.css?v=2');if(NEXT)css(base+'next.css?v=2');d.addEventListener('DOMContentLoaded',function(){[].forEach.call(d.querySelectorAll('#footer h2'),function(h){if(h.textContent.trim()==='THE COA GROUP')h.textContent='The Coa Group'})});return true}
   d.documentElement.className+=' sr-bright-home';

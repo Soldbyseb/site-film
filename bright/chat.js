@@ -20,16 +20,42 @@
    "html body .tawk-footer{background:#fff!important;border-top:1px solid #d5dadb!important;box-shadow:none!important;border-radius:0!important}"+
    "html body textarea.tawk-chatinput-editor{font-size:16px!important;color:#14232b!important;background:transparent!important}html body textarea.tawk-chatinput-editor::placeholder{color:#5b686e!important}"+
    "html body .tawk-chatinput-button svg{fill:#4d5c64!important}html body .tawk-chatinput-button:hover svg{fill:#86601a!important}"+
-   "html body .tawk-min-container .tawk-button{background:#14232b!important;border:1px solid #c2a05a!important;border-radius:50%!important;box-shadow:0 6px 18px rgba(20,35,43,.22)!important}html body .tawk-min-container .tawk-button svg{fill:#fff!important}html body .tawk-min-container .tawk-button:hover{background:#1f5a73!important}";
+   "html body .tawk-min-container .tawk-button{background:#14232b!important;border:1px solid #c2a05a!important;border-radius:50%!important;box-shadow:none!important;scale:.94;transition:scale .35s cubic-bezier(.22,1,.36,1),background-color .25s!important}html body .tawk-min-container .tawk-button:active{scale:.88!important}html body .tawk-min-container .tawk-button svg{fill:#fff!important}html body .tawk-min-container .tawk-button:hover{background:#1f5a73!important;scale:1}"+
+   "@media(prefers-reduced-motion:no-preference){@keyframes sr-up{from{opacity:0;translate:0 14px}}@keyframes sr-turn{from{opacity:0;rotate:-60deg;scale:.6}}@keyframes sr-line{from{clip-path:inset(0 100% 0 0)}}"+
+   "html body .tawk-min-container .tawk-button svg{animation:sr-turn .4s cubic-bezier(.22,1,.36,1) both}"+
+   "html body .tawk-message-block{animation:sr-up .5s cubic-bezier(.22,1,.36,1) both}html body .tawk-suggested-messages-option{animation:sr-up .5s cubic-bezier(.22,1,.36,1) both}"+
+   "html.sr-open body .tawk-toolbar-agent-name{animation:sr-up .55s .1s cubic-bezier(.22,1,.36,1) both}html.sr-open body .tawk-message-block{animation-delay:.18s}html.sr-open body .tawk-suggested-messages-option{animation-delay:.32s}html.sr-open body .tawk-suggested-messages-option:nth-child(2){animation-delay:.4s}html.sr-open body .tawk-suggested-messages-option:nth-child(3){animation-delay:.48s}html.sr-open body .tawk-suggested-messages-option:nth-child(n+4){animation-delay:.56s}"+
+   "html.sr-still body *{animation:none!important}"+
+   "html body .tawk-suggested-messages button{transition:background-color .2s,border-color .2s,translate .35s cubic-bezier(.22,1,.36,1)!important}html body .tawk-suggested-messages button:hover{translate:-4px 0}}";
   function words(doc){
     [].forEach.call(doc.querySelectorAll('.tawk-toolbar-agent-name,.tawk-chat-name-margin'),function(p){var w=/toolbar/.test(p.className)?'Message Sebastian':'Sebastian Rivera',t=p.firstChild;if(t&&t.nodeType===3&&t.nodeValue.trim()==='Customer Support')t.nodeValue=w});
     [].forEach.call(doc.querySelectorAll('.tawk-message-block .tawk-message-profile img'),function(i){var n=i.closest('.tawk-message-block').querySelector('.tawk-chat-name-margin');if(n&&n.textContent.trim()==='Sebastian Rivera'&&i.src!==FACE){i.src=FACE;i.alt=''}});
+  }
+  /* tawk.to flips its window on and off in one frame. Glide it instead, both ways. */
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,E='cubic-bezier(.22,1,.36,1)';
+  function glide(f,doc){
+    var shown=f.style.display!=='none',leaving=null,R=doc.documentElement;
+    function look(){if(f.style.getPropertyValue('border-radius')!=='3px')f.style.setProperty('border-radius','3px','important');
+      if(f.style.getPropertyValue('box-shadow').indexOf('20, 35, 43')<0)f.style.setProperty('box-shadow','0 18px 48px rgba(20, 35, 43, .2)','important')}
+    look();f.style.transformOrigin='100% 100%';
+    new MutationObserver(function(){
+      look();var on=f.style.display!=='none';
+      if(calm||!f.animate){shown=on;return}
+      if(leaving)return;
+      if(on&&!shown){shown=true;R.classList.remove('sr-open');R.classList.add('sr-still');void R.offsetWidth;R.classList.remove('sr-still');R.classList.add('sr-open');setTimeout(function(){R.classList.remove('sr-open')},1400);
+        f.animate([{translate:'0 30px',scale:'.965',filter:'opacity(0)'},{translate:'0 0',scale:'1',filter:'opacity(1)'}],{duration:460,easing:E})}
+      else if(!on&&shown){shown=false;f.style.setProperty('display','block','important');
+        leaving=f.animate([{translate:'0 0',scale:'1',filter:'opacity(1)'},{translate:'0 22px',scale:'.975',filter:'opacity(0)'}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+        var a=leaving,end=function(){if(leaving!==a)return;f.style.setProperty('display','none','important');a.cancel();setTimeout(function(){leaving=null;if(f.style.display!=='none'&&!shown){shown=true}},0)};a.onfinish=end;setTimeout(end,320)}
+    }).observe(f,{attributes:true,attributeFilter:['style']});
   }
   function dress(){
     [].forEach.call(d.querySelectorAll('iframe[title="Chat widget"],iframe[title="chat widget"]'),function(f){
       var doc;try{doc=f.contentDocument}catch(e){return}
       if(!doc||!doc.head||!doc.body||doc.getElementById('sr-chat'))return;
       var s=doc.createElement('style');s.id='sr-chat';s.textContent=CSS;doc.head.appendChild(s);words(doc);
+      if(doc.querySelector('.tawk-max-container'))glide(f,doc);
+      else if(doc.querySelector('.tawk-min-container')){f.style.setProperty('filter','drop-shadow(0 5px 12px rgba(20,35,43,.28))');if(!calm&&f.animate)f.animate([{scale:'.4',opacity:0},{scale:'1',opacity:1}],{duration:500,easing:E})}
       new MutationObserver(function(){words(doc)}).observe(doc.body,{childList:true,subtree:true,characterData:true});
     });
   }
