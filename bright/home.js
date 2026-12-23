@@ -169,7 +169,7 @@ if(!posts.length&&!form)root.getElementById('blog').remove();
 
 const S=location.origin+'/',$=q=>root.querySelector(q),$$=q=>[...root.querySelectorAll(q)];
 const L={search:S+'index.php?advanced=1&types%5B%5D=1&types%5B%5D=2&types%5B%5D=3&beds=0&baths=0&min=150000&max=750000&sortby=listings.listingdate+DESC&rtype=map'+(window.SR_NEXT?'&polygons%5B%5D=-71.60%2C43.00%2C-71.50%2C43.06%2C-71.36%2C43.04%2C-71.25%2C42.92%2C-71.00%2C42.87%2C-70.98%2C42.76%2C-71.05%2C42.62%2C-71.20%2C42.56%2C-71.43%2C42.55%2C-71.50%2C42.70%2C-71.58%2C42.85%2C-71.60%2C43.00':''),value:S+'seller/valuation/',contact:S+'contact.php',post:S+'blog/Manchester%2C+NH+Market+Update%3A+What+November%27s+Numbers+Mean+for+You'};
-$$('[data-l]').forEach(a=>a.href=L[a.dataset.l]);$$('[data-p]').forEach(a=>a.href=S+a.dataset.p);
+$$('[data-l]').forEach(a=>a.href=L[a.dataset.l]);if(window.SR_NEXT)$('#towns .acts .btn').textContent='Open the full search';$$('[data-p]').forEach(a=>a.href=S+a.dataset.p);
 const T=[['ma','Haverhill','g30_drt7qkec'],['ma','Methuen','g30_drt7h53z','Methuen+Town'],['ma','Lawrence','g30_drt6utkg'],['ma','Boston','g30_drt2zfr7'],['nh','Manchester','g30_drthw1pd'],['nh','Nashua','g30_drt5jnjz'],['nh','Concord','g30_drtjgtgv'],['nh','Exeter','plc-3301525300']];
 for(const[s,n,k,d]of T){const li=document.createElement('li'),a=document.createElement('a');a.textContent=n;a.href=S+'index?advanced=1&rtype=map&display='+(d||n)+'&pak=city:'+k+'&beds=0&baths=0&min=0&max=100000000';li.append(a);$('#'+s).append(li)}
 
